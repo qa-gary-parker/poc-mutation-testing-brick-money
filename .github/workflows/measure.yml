@@ -1,0 +1,34 @@
+name: Measure
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, intl, pdo, pdo_sqlite, mbstring
+          coverage: pcov
+          tools: composer:v2
+      - run: scripts/setup.sh
+      - run: scripts/measure.sh default
+      - run: scripts/measure.sh with-uncovered
+      - name: Results match the committed summaries
+        run: git diff --exit-code results/default/summary.json results/with-uncovered/summary.json results/default/mutants.json results/with-uncovered/mutants.json
+      - name: Run times
+        if: always()
+        run: |
+          for s in default with-uncovered; do
+            echo "$s: $(jq -c '{php, infection, phpunit, cpu, infectionSeconds}' results/$s/env.json)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results
+          path: results

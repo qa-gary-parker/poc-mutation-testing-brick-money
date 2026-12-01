@@ -1,0 +1,335 @@
+
+    ____      ____          __  _
+   /  _/___  / __/__  _____/ /_(_)___  ____
+   / // __ \/ /_/ _ \/ ___/ __/ / __ \/ __ \
+ _/ // / / / __/  __/ /__/ /_/ / /_/ / / / /
+/___/_/ /_/_/  \___/\___/\__/_/\____/_/ /_/
+
+#StandWithUkraine
+
+Infection - PHP Mutation Testing Framework version 0.35.13
+
+[notice] You are running Infection with PCOV enabled.
+[notice] Running Infection with 13 threads.
+
+Running initial tests with PHPUnit version 11.5.58
+
+.: killed by tests, A: killed by SA, M: escaped, U: uncovered
+E: fatal error, X: syntax error, T: timed out, S: skipped, I: ignored
+
+
+Generate mutants...
+
+Processing source code files...
+.....M..........................M.................   (   50)
+........MM..............MM......MM.....M..........   (  100)
+.M..........M.....................................   (  150)
+.............................M.................MM.   (  200)
+........................M..MMM.............M......   (  250)
+............MMM...................................   (  300)
+.......M......................M......MMM.......M..   (  350)
+.......M.......M...............................M.M   (  400)
+..M.....MM......................................MM   (  450)
+........M.........................M..........M....   (  500)
+.M...MMM...MM.....M.M.MM...M......M...M.M.........   (  550)
+.M.......M.M....M....................MMM.M........   (  600)
+..................................................   (  650)
+......................................MMMMMMMM.MMM   (  700)
+.MMM.MM....................MMMMMM..M.MM.MMM.M.....   (  750)
+.........M.M.................................M
+Escaped mutants:
+================
+
+
+1) ./subject/src/AbstractMoney.php:61    [M] ReturnRemoval [ID] 492f2ac9760d201d6958730588380d19
+
+@@ @@
+     final public function getMonies(): array
+     {
+         if ($this->isZero()) {
+-            return [];
++            
+         }
+ 
+         return [
+
+
+2) ./subject/src/Allocation/AbstractFloorAbsorbStrategy.php:26    [M] UnwrapArrayValues [ID] d65567cf76156ba703ec876faca210f4
+
+@@ @@
+             $floors[$indices[$i]] = $floors[$indices[$i]]->plus(1);
+         }
+ 
+-        return array_values($floors); // phpstan does not see $floors as a list anymore without array_values()
++        return $floors; // phpstan does not see $floors as a list anymore without array_values()
+     }
+ 
+     /**
+
+
+3) ./subject/src/ComparisonMode/PairwiseMode.php:30    [M] LogicalOr [ID] 897073c8a192da8949c99eaa83312868
+
+@@ @@
+     #[Override]
+     public function compare(Monetary $a, Monetary $b, CurrencyConverter $converter, array $dimensions): int
+     {
+-        if (! $a instanceof AbstractMoney || ! $b instanceof AbstractMoney) {
++        if (! $a instanceof AbstractMoney && ! $b instanceof AbstractMoney) {
+             throw InvalidArgumentException::pairwiseDoesNotSupportMoneyBag();
+         }
+ 
+
+
+4) ./subject/src/Context/CashContext.php:47    [M] IncrementInteger [ID] 004d186c3f05dddf10968ce50c12b974
+
+@@ @@
+     {
+         $scale = $currency->getDefaultFractionDigits();
+ 
+-        if ($this->step === 1) {
++        if ($this->step === 2) {
+             return $amount->toScale($scale, $roundingMode);
+         }
+ 
+
+
+5) ./subject/src/Context/CashContext.php:48    [M] ReturnRemoval [ID] d216ab70639563c552abf6caca77c9c3
+
+@@ @@
+         $scale = $currency->getDefaultFractionDigits();
+ 
+         if ($this->step === 1) {
+-            return $amount->toScale($scale, $roundingMode);
++            
+         }
+ 
+         if (! $this->isValidStepForScale($this->step, $scale)) {
+
+
+6) ./subject/src/Context/CashContext.php:78    [M] Identical [ID] 5bd8133fc1a89924ad7f8432ead7edd9
+
+@@ @@
+     public function isEqualTo(Context $context): bool
+     {
+         return $context instanceof CashContext
+-            && $context->step === $this->step;
++            && $context->step !== $this->step;
+     }
+ 
+     #[Override]
+
+
+7) ./subject/src/Context/CustomContext.php:35    [M] DecrementInteger [ID] 70310d6d2e29c6bc04a4c7059ac9ceeb
+
+@@ @@
+      */
+     public function __construct(
+         private int $scale,
+-        private int $step = 1,
++        private int $step = 0,
+     ) {
+         /** @phpstan-ignore smaller.alwaysFalse */
+         if ($scale < 0) {
+
+
+8) ./subject/src/Context/CustomContext.php:35    [M] IncrementInteger [ID] 92dc42d20b59577b6d65078ad757ef00
+
+@@ @@
+      */
+     public function __construct(
+         private int $scale,
+-        private int $step = 1,
++        private int $step = 2,
+     ) {
+         /** @phpstan-ignore smaller.alwaysFalse */
+         if ($scale < 0) {
+
+
+9) ./subject/src/Context/CustomContext.php:56    [M] ReturnRemoval [ID] ce34a1705adfb1b7af747090e09e6cda
+
+@@ @@
+     public function applyTo(BigNumber $amount, Currency $currency, RoundingMode $roundingMode): BigDecimal
+     {
+         if ($this->step === 1) {
+-            return $amount->toScale($this->scale, $roundingMode);
++            
+         }
+ 
+         return $amount
+
+
+10) ./subject/src/Context/CustomContext.php:95    [M] LogicalAnd [ID] d5ed338f7617d4e440a7be21c0a25cd2
+
+@@ @@
+     #[Override]
+     public function isEqualTo(Context $context): bool
+     {
+-        return $context instanceof CustomContext
+-            && $context->scale === $this->scale
++        return ($context instanceof CustomContext || $context->scale === $this->scale)
+             && $context->step === $this->step;
+     }
+ 
+
+
+11) ./subject/src/Context/CustomContext.php:95    [M] LogicalAnd [ID] c5f61ab90175f4260f1d94fe90280ec6
+
+@@ @@
+     public function isEqualTo(Context $context): bool
+     {
+         return $context instanceof CustomContext
+-            && $context->scale === $this->scale
+-            && $context->step === $this->step;
++            && $context->scale === $this->scale || $context->step === $this->step;
+     }
+ 
+     #[Override]
+
+
+12) ./subject/src/Exception/ContextException.php:23    [M] MethodCallRemoval [ID] d5f23263d0aeb4e34f677be39893d39e
+
+@@ @@
+      */
+     public function __construct(string $message)
+     {
+-        parent::__construct($message);
++        
+     }
+ 
+     /**
+
+
+13) ./subject/src/Exception/ContextMismatchException.php:26    [M] MethodCallRemoval [ID] c6a14b74cb78c2fd05ad0a907932109f
+
+@@ @@
+         private readonly Context $expectedContext,
+         private readonly Context $actualContext,
+     ) {
+-        parent::__construct($message);
++        
+     }
+ 
+     /**
+
+
+14) ./subject/src/Exception/ContextMismatchException.php:56    [M] ConcatOperandRemoval [ID] 49e6c06c37c21a4d6c90b0230ea2b3b2
+
+@@ @@
+     {
+         return new self(
+             sprintf(
+-                'The monies do not share the same context: expected %s, got %s.' .
+-                ' If this is intended, use %s($money->toRational()) instead of %s($money).',
++                'The monies do not share the same context: expected %s, got %s.',
+                 $expected,
+                 $actual,
+                 $method,
+
+
+15) ./subject/src/Exception/ContextMismatchException.php:56    [M] Concat [ID] db539a4268cb4814cf7431dd1f2f9337
+
+@@ @@
+     {
+         return new self(
+             sprintf(
+-                'The monies do not share the same context: expected %s, got %s.' .
+-                ' If this is intended, use %s($money->toRational()) instead of %s($money).',
++                ' If this is intended, use %s($money->toRational()) instead of %s($money).' . 'The monies do not share the same context: expected %s, got %s.',
+                 $expected,
+                 $actual,
+                 $method,
+
+
+16) ./subject/src/Exception/ContextMismatchException.php:56    [M] ConcatOperandRemoval [ID] e066849a5fb16733f756603e92381d5f
+
+@@ @@
+     {
+         return new self(
+             sprintf(
+-                'The monies do not share the same context: expected %s, got %s.' .
+                 ' If this is intended, use %s($money->toRational()) instead of %s($money).',
+                 $expected,
+                 $actual,
+
+
+17) ./subject/src/Exception/CurrencyMismatchException.php:26    [M] MethodCallRemoval [ID] 3244e1cfc35e9c46599a46eea36ed1f3
+
+@@ @@
+         private readonly Currency $expectedCurrency,
+         private readonly Currency $actualCurrency,
+     ) {
+-        parent::__construct($message);
++        
+     }
+ 
+     /**
+
+
+18) ./subject/src/Exception/ExchangeRateNotFoundException.php:31    [M] MethodCallRemoval [ID] f5b9cd509dab11b1e83ac1a4e0919361
+
+@@ @@
+         private readonly Currency $targetCurrency,
+         private readonly array $dimensions,
+     ) {
+-        parent::__construct($message);
++        
+     }
+ 
+     /**
+
+
+19) ./subject/src/Exception/ExchangeRateNotFoundException.php:49    [M] NotIdentical [ID] 6afe74de00d4f48431556482fe525522
+
+@@ @@
+             $targetCurrency->getCurrencyCode(),
+         );
+ 
+-        if ($dimensions !== []) {
++        if ($dimensions === []) {
+             $message .= ' with dimensions [' . implode(', ', array_keys($dimensions)) . ']';
+         }
+ 
+
+
+20) ./subject/src/Exception/ExchangeRateNotFoundException.php:53    [M] Concat [ID] af41beac2563b7d246cfb464b05da2af
+
+@@ @@
+             $message .= ' with dimensions [' . implode(', ', array_keys($dimensions)) . ']';
+         }
+ 
+-        return new self($message . '.', $sourceCurrency, $targetCurrency, $dimensions);
++        return new self('.' . $message, $sourceCurrency, $targetCurrency, $dimensions);
+     }
+ 
+     /**
+
+
+... and 74 more mutants were omitted. Use "--show-mutations=max" to see all of them.
+
+
+796 mutations were generated:
+     702 mutants were killed by Test Framework
+      94 covered mutants were not detected
+
+Metrics:
+         Mutation Code Coverage: 100%
+         Covered Code MSI: 88%
+
+Please note that some mutants will inevitably be harmless (i.e. false positives).
+
+When dealing with escaped mutations, consider applicable techniques:
+
+Assertion Amplification, Boundary Value Analysis, Equivalence Partitioning, State Verification, Strict Assertions,
+RIPR (Reachability, Infection, Propagation, Revealability), Property-Based Testing, Parameterized Tests, Decision Table
+Testing, MC/DC, Behavioral Contracts, Independent Test Oracles, Invariants, Behavior Verification, Test Seams,
+Test Stubs, Test Spies, Effect Analysis, Metamorphic Testing, State Transition Testing, Exception Verification,
+Delta Assertions, Guard Assertions, Dependency Injection, Fake Objects, Mock Objects, Fault Injection, Extract and
+Override Call, Pinch Points, Combinatorial Testing, Differential Testing, Test Isolation, Humble Object,
+Pure Functions, Functional Core/Imperative Shell.
+
+Prefer minimal, behavior-preserving changes, meaningful behavioral assertions, and strengthening existing tests.
+
+Generated Reports:
+         - ./subject/infection-log.json
+
+Time: 43s. Memory: 0.07GB. Threads: 13

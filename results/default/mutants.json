@@ -1,0 +1,660 @@
+[
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/AbstractMoney.php",
+    "line": 61,
+    "diff": "@@ @@\n     final public function getMonies(): array\n     {\n         if ($this->isZero()) {\n-            return [];\n+\n         }\n\n         return ["
+  },
+  {
+    "status": "Survived",
+    "mutator": "UnwrapArrayValues",
+    "file": "src/Allocation/AbstractFloorAbsorbStrategy.php",
+    "line": 26,
+    "diff": "@@ @@\n             $floors[$indices[$i]] = $floors[$indices[$i]]->plus(1);\n         }\n\n-        return array_values($floors); // phpstan does not see $floors as a list anymore without array_values()\n+        return $floors; // phpstan does not see $floors as a list anymore without array_values()\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalOr",
+    "file": "src/ComparisonMode/PairwiseMode.php",
+    "line": 30,
+    "diff": "@@ @@\n     #[Override]\n     public function compare(Monetary $a, Monetary $b, CurrencyConverter $converter, array $dimensions): int\n     {\n-        if (! $a instanceof AbstractMoney || ! $b instanceof AbstractMoney) {\n+        if (! $a instanceof AbstractMoney && ! $b instanceof AbstractMoney) {\n             throw InvalidArgumentException::pairwiseDoesNotSupportMoneyBag();\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Context/CashContext.php",
+    "line": 47,
+    "diff": "@@ @@\n     {\n         $scale = $currency->getDefaultFractionDigits();\n\n-        if ($this->step === 1) {\n+        if ($this->step === 2) {\n             return $amount->toScale($scale, $roundingMode);\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/Context/CashContext.php",
+    "line": 48,
+    "diff": "@@ @@\n         $scale = $currency->getDefaultFractionDigits();\n\n         if ($this->step === 1) {\n-            return $amount->toScale($scale, $roundingMode);\n+\n         }\n\n         if (! $this->isValidStepForScale($this->step, $scale)) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Identical",
+    "file": "src/Context/CashContext.php",
+    "line": 78,
+    "diff": "@@ @@\n     public function isEqualTo(Context $context): bool\n     {\n         return $context instanceof CashContext\n-            && $context->step === $this->step;\n+            && $context->step !== $this->step;\n     }\n\n     #[Override]"
+  },
+  {
+    "status": "Survived",
+    "mutator": "DecrementInteger",
+    "file": "src/Context/CustomContext.php",
+    "line": 35,
+    "diff": "@@ @@\n      */\n     public function __construct(\n         private int $scale,\n-        private int $step = 1,\n+        private int $step = 0,\n     ) {\n         /** @phpstan-ignore smaller.alwaysFalse */\n         if ($scale < 0) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Context/CustomContext.php",
+    "line": 35,
+    "diff": "@@ @@\n      */\n     public function __construct(\n         private int $scale,\n-        private int $step = 1,\n+        private int $step = 2,\n     ) {\n         /** @phpstan-ignore smaller.alwaysFalse */\n         if ($scale < 0) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/Context/CustomContext.php",
+    "line": 56,
+    "diff": "@@ @@\n     public function applyTo(BigNumber $amount, Currency $currency, RoundingMode $roundingMode): BigDecimal\n     {\n         if ($this->step === 1) {\n-            return $amount->toScale($this->scale, $roundingMode);\n+\n         }\n\n         return $amount"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalAnd",
+    "file": "src/Context/CustomContext.php",
+    "line": 95,
+    "diff": "@@ @@\n     #[Override]\n     public function isEqualTo(Context $context): bool\n     {\n-        return $context instanceof CustomContext\n-            && $context->scale === $this->scale\n+        return ($context instanceof CustomContext || $context->scale === $this->scale)\n             && $context->step === $this->step;\n     }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalAnd",
+    "file": "src/Context/CustomContext.php",
+    "line": 95,
+    "diff": "@@ @@\n     public function isEqualTo(Context $context): bool\n     {\n         return $context instanceof CustomContext\n-            && $context->scale === $this->scale\n-            && $context->step === $this->step;\n+            && $context->scale === $this->scale || $context->step === $this->step;\n     }\n\n     #[Override]"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/Exception/ContextException.php",
+    "line": 23,
+    "diff": "@@ @@\n      */\n     public function __construct(string $message)\n     {\n-        parent::__construct($message);\n+\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/Exception/ContextMismatchException.php",
+    "line": 26,
+    "diff": "@@ @@\n         private readonly Context $expectedContext,\n         private readonly Context $actualContext,\n     ) {\n-        parent::__construct($message);\n+\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/ContextMismatchException.php",
+    "line": 56,
+    "diff": "@@ @@\n     {\n         return new self(\n             sprintf(\n-                'The monies do not share the same context: expected %s, got %s.' .\n-                ' If this is intended, use %s($money->toRational()) instead of %s($money).',\n+                ' If this is intended, use %s($money->toRational()) instead of %s($money).' . 'The monies do not share the same context: expected %s, got %s.',\n                 $expected,\n                 $actual,\n                 $method,"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/ContextMismatchException.php",
+    "line": 56,
+    "diff": "@@ @@\n     {\n         return new self(\n             sprintf(\n-                'The monies do not share the same context: expected %s, got %s.' .\n                 ' If this is intended, use %s($money->toRational()) instead of %s($money).',\n                 $expected,\n                 $actual,"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/ContextMismatchException.php",
+    "line": 56,
+    "diff": "@@ @@\n     {\n         return new self(\n             sprintf(\n-                'The monies do not share the same context: expected %s, got %s.' .\n-                ' If this is intended, use %s($money->toRational()) instead of %s($money).',\n+                'The monies do not share the same context: expected %s, got %s.',\n                 $expected,\n                 $actual,\n                 $method,"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/Exception/CurrencyMismatchException.php",
+    "line": 26,
+    "diff": "@@ @@\n         private readonly Currency $expectedCurrency,\n         private readonly Currency $actualCurrency,\n     ) {\n-        parent::__construct($message);\n+\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/Exception/ExchangeRateNotFoundException.php",
+    "line": 31,
+    "diff": "@@ @@\n         private readonly Currency $targetCurrency,\n         private readonly array $dimensions,\n     ) {\n-        parent::__construct($message);\n+\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "NotIdentical",
+    "file": "src/Exception/ExchangeRateNotFoundException.php",
+    "line": 49,
+    "diff": "@@ @@\n             $targetCurrency->getCurrencyCode(),\n         );\n\n-        if ($dimensions !== []) {\n+        if ($dimensions === []) {\n             $message .= ' with dimensions [' . implode(', ', array_keys($dimensions)) . ']';\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/ExchangeRateNotFoundException.php",
+    "line": 53,
+    "diff": "@@ @@\n             $message .= ' with dimensions [' . implode(', ', array_keys($dimensions)) . ']';\n         }\n\n-        return new self($message . '.', $sourceCurrency, $targetCurrency, $dimensions);\n+        return new self('.' . $message, $sourceCurrency, $targetCurrency, $dimensions);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/ExchangeRateNotFoundException.php",
+    "line": 53,
+    "diff": "@@ @@\n             $message .= ' with dimensions [' . implode(', ', array_keys($dimensions)) . ']';\n         }\n\n-        return new self($message . '.', $sourceCurrency, $targetCurrency, $dimensions);\n+        return new self($message, $sourceCurrency, $targetCurrency, $dimensions);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/ExchangeRateNotFoundException.php",
+    "line": 53,
+    "diff": "@@ @@\n             $message .= ' with dimensions [' . implode(', ', array_keys($dimensions)) . ']';\n         }\n\n-        return new self($message . '.', $sourceCurrency, $targetCurrency, $dimensions);\n+        return new self('.', $sourceCurrency, $targetCurrency, $dimensions);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "DecrementInteger",
+    "file": "src/Exception/ExchangeRateProviderException.php",
+    "line": 21,
+    "diff": "@@ @@\n      */\n     public function __construct(string $message, ?Throwable $previous = null)\n     {\n-        parent::__construct($message, 0, $previous);\n+        parent::__construct($message, -1, $previous);\n     }\n }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Exception/ExchangeRateProviderException.php",
+    "line": 21,
+    "diff": "@@ @@\n      */\n     public function __construct(string $message, ?Throwable $previous = null)\n     {\n-        parent::__construct($message, 0, $previous);\n+        parent::__construct($message, 1, $previous);\n     }\n }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "DecrementInteger",
+    "file": "src/Exception/MoneyFormatException.php",
+    "line": 27,
+    "diff": "@@ @@\n      */\n     public function __construct(string $message, ?Throwable $previous = null)\n     {\n-        parent::__construct($message, 0, $previous);\n+        parent::__construct($message, -1, $previous);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Exception/MoneyFormatException.php",
+    "line": 27,
+    "diff": "@@ @@\n      */\n     public function __construct(string $message, ?Throwable $previous = null)\n     {\n-        parent::__construct($message, 0, $previous);\n+        parent::__construct($message, 1, $previous);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 24,
+    "diff": "@@ @@\n      */\n     public function __construct(string $message)\n     {\n-        parent::__construct($message);\n+\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 34,
+    "diff": "@@ @@\n      */\n     public static function unknownCurrencyCode(string $currencyCode): self\n     {\n-        return new self('Unknown currency code: ' . $currencyCode . '.');\n+        return new self($currencyCode . 'Unknown currency code: ' . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 34,
+    "diff": "@@ @@\n      */\n     public static function unknownCurrencyCode(string $currencyCode): self\n     {\n-        return new self('Unknown currency code: ' . $currencyCode . '.');\n+        return new self('Unknown currency code: ' . '.' . $currencyCode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 34,
+    "diff": "@@ @@\n      */\n     public static function unknownCurrencyCode(string $currencyCode): self\n     {\n-        return new self('Unknown currency code: ' . $currencyCode . '.');\n+        return new self($currencyCode . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 34,
+    "diff": "@@ @@\n      */\n     public static function unknownCurrencyCode(string $currencyCode): self\n     {\n-        return new self('Unknown currency code: ' . $currencyCode . '.');\n+        return new self('Unknown currency code: ' . $currencyCode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 34,
+    "diff": "@@ @@\n      */\n     public static function unknownCurrencyCode(string $currencyCode): self\n     {\n-        return new self('Unknown currency code: ' . $currencyCode . '.');\n+        return new self('Unknown currency code: ' . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 44,
+    "diff": "@@ @@\n      */\n     public static function unknownNumericCurrencyCode(int $numericCode): self\n     {\n-        return new self('Unknown numeric currency code: ' . $numericCode . '.');\n+        return new self($numericCode . 'Unknown numeric currency code: ' . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 44,
+    "diff": "@@ @@\n      */\n     public static function unknownNumericCurrencyCode(int $numericCode): self\n     {\n-        return new self('Unknown numeric currency code: ' . $numericCode . '.');\n+        return new self('Unknown numeric currency code: ' . '.' . $numericCode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 44,
+    "diff": "@@ @@\n      */\n     public static function unknownNumericCurrencyCode(int $numericCode): self\n     {\n-        return new self('Unknown numeric currency code: ' . $numericCode . '.');\n+        return new self($numericCode . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 44,
+    "diff": "@@ @@\n      */\n     public static function unknownNumericCurrencyCode(int $numericCode): self\n     {\n-        return new self('Unknown numeric currency code: ' . $numericCode . '.');\n+        return new self('Unknown numeric currency code: ' . $numericCode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 44,
+    "diff": "@@ @@\n      */\n     public static function unknownNumericCurrencyCode(int $numericCode): self\n     {\n-        return new self('Unknown numeric currency code: ' . $numericCode . '.');\n+        return new self('Unknown numeric currency code: ' . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 54,
+    "diff": "@@ @@\n      */\n     public static function noCurrencyForCountry(string $countryCode): self\n     {\n-        return new self('No currency found for country ' . $countryCode . '.');\n+        return new self($countryCode . 'No currency found for country ' . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Concat",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 54,
+    "diff": "@@ @@\n      */\n     public static function noCurrencyForCountry(string $countryCode): self\n     {\n-        return new self('No currency found for country ' . $countryCode . '.');\n+        return new self('No currency found for country ' . '.' . $countryCode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 54,
+    "diff": "@@ @@\n      */\n     public static function noCurrencyForCountry(string $countryCode): self\n     {\n-        return new self('No currency found for country ' . $countryCode . '.');\n+        return new self($countryCode . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 54,
+    "diff": "@@ @@\n      */\n     public static function noCurrencyForCountry(string $countryCode): self\n     {\n-        return new self('No currency found for country ' . $countryCode . '.');\n+        return new self('No currency found for country ' . $countryCode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ConcatOperandRemoval",
+    "file": "src/Exception/UnknownCurrencyException.php",
+    "line": 54,
+    "diff": "@@ @@\n      */\n     public static function noCurrencyForCountry(string $countryCode): self\n     {\n-        return new self('No currency found for country ' . $countryCode . '.');\n+        return new self('No currency found for country ' . '.');\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/ExchangeRateProvider/BaseCurrencyProvider.php",
+    "line": 50,
+    "diff": "@@ @@\n         }\n\n         if ($sourceCurrency->isEqualTo($this->baseCurrency)) {\n-            return $this->provider->getExchangeRate($sourceCurrency, $targetCurrency, $dimensions);\n+\n         }\n\n         if ($targetCurrency->isEqualTo($this->baseCurrency)) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LessThanOrEqualTo",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 45,
+    "diff": "@@ @@\n\n         [$value, $expires] = $this->items[$key];\n\n-        if ($expires !== null && $expires <= time()) {\n+        if ($expires !== null && $expires < time()) {\n             unset($this->items[$key]);\n\n             return $default;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalAndAllSubExprNegation",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 45,
+    "diff": "@@ @@\n\n         [$value, $expires] = $this->items[$key];\n\n-        if ($expires !== null && $expires <= time()) {\n+        if (!($expires !== null) && !($expires <= time())) {\n             unset($this->items[$key]);\n\n             return $default;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LessThanOrEqualTo",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 63,
+    "diff": "@@ @@\n                 ? time() + $ttl\n                 : (new DateTimeImmutable())->add($ttl)->getTimestamp();\n\n-            if ($expires <= time()) {\n+            if ($expires < time()) {\n                 unset($this->items[$key]);\n\n                 return true;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 66,
+    "diff": "@@ @@\n             if ($expires <= time()) {\n                 unset($this->items[$key]);\n\n-                return true;\n+\n             }\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "TrueValue",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 66,
+    "diff": "@@ @@\n             if ($expires <= time()) {\n                 unset($this->items[$key]);\n\n-                return true;\n+                return false;\n             }\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "TrueValue",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 72,
+    "diff": "@@ @@\n\n         $this->items[$key] = [$value, $expires];\n\n-        return true;\n+        return false;\n     }\n\n     public function delete(string $key): bool"
+  },
+  {
+    "status": "Survived",
+    "mutator": "TrueValue",
+    "file": "src/ExchangeRateProvider/Cache/ArrayCache.php",
+    "line": 84,
+    "diff": "@@ @@\n     {\n         $this->items = [];\n\n-        return true;\n+        return false;\n     }\n\n     public function getMultiple(iterable $keys, mixed $default = null): iterable"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ArrayItemRemoval",
+    "file": "src/ExchangeRateProvider/Cache/CacheKeyGenerator.php",
+    "line": 69,
+    "diff": "@@ @@\n         }\n\n         $cacheKeyData = [\n-            $sourceCurrencyCode,\n             $targetCurrencyCode,\n             $normalizedDimensions,\n         ];"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ArrayItemRemoval",
+    "file": "src/ExchangeRateProvider/Cache/CacheKeyGenerator.php",
+    "line": 86,
+    "diff": "@@ @@\n     private function normalizeValue(string $dimension, mixed $value): ?array\n     {\n         if ($value === null) {\n-            return ['type' => 'null'];\n+            return [];\n         }\n\n         if (is_scalar($value)) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ArrayItemRemoval",
+    "file": "src/ExchangeRateProvider/Cache/CacheKeyGenerator.php",
+    "line": 90,
+    "diff": "@@ @@\n         }\n\n         if (is_scalar($value)) {\n-            return ['type' => 'scalar', 'value' => $value];\n+            return ['value' => $value];\n         }\n\n         if (is_object($value) && $this->objectNormalizer !== null) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ArrayItemRemoval",
+    "file": "src/ExchangeRateProvider/Cache/CacheKeyGenerator.php",
+    "line": 109,
+    "diff": "@@ @@\n\n             if ($normalizedValue !== null) {\n                 if (is_scalar($normalizedValue)) {\n-                    return ['type' => 'object', 'class' => $value::class, 'value' => $normalizedValue];\n+                    return ['class' => $value::class, 'value' => $normalizedValue];\n                 }\n\n                 // @phpstan-ignore deadCode.unreachable (user-provided callbacks may return anything)"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ArrayItemRemoval",
+    "file": "src/ExchangeRateProvider/Cache/CacheKeyGenerator.php",
+    "line": 122,
+    "diff": "@@ @@\n         }\n\n         if ($value instanceof DateTimeInterface) {\n-            return ['type' => 'datetime', 'value' => $this->normalizeDateTime($value)];\n+            return ['value' => $this->normalizeDateTime($value)];\n         }\n\n         if ($value instanceof Stringable) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ArrayItemRemoval",
+    "file": "src/ExchangeRateProvider/Cache/CacheKeyGenerator.php",
+    "line": 126,
+    "diff": "@@ @@\n         }\n\n         if ($value instanceof Stringable) {\n-            return ['type' => 'stringable', 'class' => $value::class, 'value' => (string) $value];\n+            return ['class' => $value::class, 'value' => (string) $value];\n         }\n\n         return null;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/Pdo/PdoProviderBuilder.php",
+    "line": 61,
+    "diff": "@@ @@\n      */\n     public function setFixedSourceCurrencyCode(string|int $sourceCurrencyCode): self\n     {\n-        $this->ensureSourceSelectorUnset();\n+\n\n         $this->sourceCurrencyCode = $sourceCurrencyCode;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/Pdo/PdoProviderBuilder.php",
+    "line": 76,
+    "diff": "@@ @@\n      */\n     public function setSourceCurrencyColumn(string $sourceCurrencyColumnName): self\n     {\n-        $this->ensureSourceSelectorUnset();\n+\n\n         $this->sourceCurrencyColumnName = $sourceCurrencyColumnName;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/Pdo/PdoProviderBuilder.php",
+    "line": 90,
+    "diff": "@@ @@\n      */\n     public function setFixedTargetCurrencyCode(string|int $targetCurrencyCode): self\n     {\n-        $this->ensureTargetSelectorUnset();\n+\n\n         $this->targetCurrencyCode = $targetCurrencyCode;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/Pdo/PdoProviderBuilder.php",
+    "line": 105,
+    "diff": "@@ @@\n      */\n     public function setTargetCurrencyColumn(string $targetCurrencyColumnName): self\n     {\n-        $this->ensureTargetSelectorUnset();\n+\n\n         $this->targetCurrencyColumnName = $targetCurrencyColumnName;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "FunctionCallRemoval",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 147,
+    "diff": "@@ @@\n             return null;\n         }\n\n-        ksort($dimensions);\n+\n         $omittedDimensions = array_keys(array_diff_key($this->dimensionBindings, $dimensions));\n\n         foreach ($dimensions as $dimension => $value) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "UnwrapArrayDiffKey",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 148,
+    "diff": "@@ @@\n         }\n\n         ksort($dimensions);\n-        $omittedDimensions = array_keys(array_diff_key($this->dimensionBindings, $dimensions));\n+        $omittedDimensions = array_keys($this->dimensionBindings);\n\n         foreach ($dimensions as $dimension => $value) {\n             if (! isset($this->dimensionBindings[$dimension])) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Continue_",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 172,
+    "diff": "@@ @@\n             }\n\n             if ($sqlCondition === null) {\n-                continue;\n+                break;\n             }\n\n             // @phpstan-ignore instanceof.alwaysTrue"
+  },
+  {
+    "status": "Survived",
+    "mutator": "UnwrapFinally",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 230,
+    "diff": "@@ @@\n         try {\n             /** @var int|float|string|false $exchangeRate */\n             $exchangeRate = $this->exec(function () use ($statement, $parameters, $omittedDimensions) {\n-                try {\n-                    $statement->execute($parameters);\n+                $statement->execute($parameters);\n+                $exchangeRate = $statement->fetchColumn();\n+                if ($exchangeRate === false) {\n+                    return false;\n+                }\n+                if ($statement->fetchColumn() !== false) {\n+                    $message = 'Exchange rate lookup matched multiple rows.';\n\n-                    $exchangeRate = $statement->fetchColumn();\n-\n-                    if ($exchangeRate === false) {\n-                        return false;\n+                    if ($omittedDimensions !== []) {\n+                        $message .= ' Missing dimensions may be required to disambiguate: ' .\n+                            implode(', ', $omittedDimensions) . '.';\n                     }\n\n-                    if ($statement->fetchColumn() !== false) {\n-                        $message = 'Exchange rate lookup matched multiple rows.';\n+                    $message .= ' Configure orderBy() to select one row deterministically if that is intended.';\n\n-                        if ($omittedDimensions !== []) {\n-                            $message .= ' Missing dimensions may be required to disambiguate: ' .\n-                                implode(', ', $omittedDimensions) . '.';\n-                        }\n-\n-                        $message .= ' Configure orderBy() to select one row deterministically if that is intended.';\n-\n-                        throw new ExchangeRateProviderException($message);\n-                    }\n-\n-                    return $exchangeRate;\n-                } finally {\n-                    $statement->closeCursor();\n+                    throw new ExchangeRateProviderException($message);\n                 }\n+                return $exchangeRate;\n+                $statement->closeCursor();\n             });\n         } catch (PDOException $e) {\n             throw new ExchangeRateProviderException('Failed to retrieve exchange rate due to a PDO exception.', $e);"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 236,
+    "diff": "@@ @@\n                     $exchangeRate = $statement->fetchColumn();\n\n                     if ($exchangeRate === false) {\n-                        return false;\n+\n                     }\n\n                     if ($statement->fetchColumn() !== false) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 254,
+    "diff": "@@ @@\n\n                     return $exchangeRate;\n                 } finally {\n-                    $statement->closeCursor();\n+\n                 }\n             });\n         } catch (PDOException $e) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 292,
+    "diff": "@@ @@\n         /** @var int $previousErrMode */\n         $previousErrMode = $this->pdo->getAttribute(PDO::ATTR_ERRMODE);\n\n-        $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n+\n\n         try {\n             return $callback();"
+  },
+  {
+    "status": "Survived",
+    "mutator": "UnwrapFinally",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 294,
+    "diff": "@@ @@\n         $previousErrMode = $this->pdo->getAttribute(PDO::ATTR_ERRMODE);\n\n         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n-\n-        try {\n-            return $callback();\n-        } finally {\n-            $this->pdo->setAttribute(PDO::ATTR_ERRMODE, $previousErrMode);\n-        }\n+        return $callback();\n+        $this->pdo->setAttribute(PDO::ATTR_ERRMODE, $previousErrMode);\n     }\n }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "MethodCallRemoval",
+    "file": "src/ExchangeRateProvider/PdoProvider.php",
+    "line": 297,
+    "diff": "@@ @@\n         try {\n             return $callback();\n         } finally {\n-            $this->pdo->setAttribute(PDO::ATTR_ERRMODE, $previousErrMode);\n+\n         }\n     }\n }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "FalseValue",
+    "file": "src/Formatter/MoneyLocaleFormatter.php",
+    "line": 75,
+    "diff": "@@ @@\n      * @throws MoneyFormatException If the intl extension is not installed, the ICU version is too old, or ICU has no\n      *                              data for the locale's language.\n      */\n-    public function __construct(string $locale, CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol, bool $hideFractionIfWhole = false)\n+    public function __construct(string $locale, CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol, bool $hideFractionIfWhole = true)\n     {\n         if (! extension_loaded('intl')) {\n             throw new MoneyFormatException('Formatting a Money to a locale requires the intl extension.');"
+  },
+  {
+    "status": "Survived",
+    "mutator": "UnwrapStrToUpper",
+    "file": "src/Formatter/MoneyLocaleFormatter.php",
+    "line": 166,
+    "diff": "@@ @@\n             ));\n         }\n\n-        return $isIsoShaped === 1 ? strtoupper($currencyCode) : null;\n+        return $isIsoShaped === 1 ? $currencyCode : null;\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "DecrementInteger",
+    "file": "src/Formatter/MoneyLocaleFormatter.php",
+    "line": 174,
+    "diff": "@@ @@\n      */\n     private function buildSkeleton(int $scale, string $isoCode): string\n     {\n-        $precision = $scale === 0 ? 'precision-integer' : '.' . str_repeat('0', $scale);\n+        $precision = $scale === -1 ? 'precision-integer' : '.' . str_repeat('0', $scale);\n\n         $unitWidth = match ($this->currencyDisplay) {\n             CurrencyDisplay::Symbol => 'unit-width-short',"
+  },
+  {
+    "status": "Survived",
+    "mutator": "PregMatchRemoveDollar",
+    "file": "src/Formatter/MoneyLocaleFormatter.php",
+    "line": 253,
+    "diff": "@@ @@\n\n             $isKnown = $language !== null\n                 && $language !== 'root'\n-                && preg_match('/^[a-z]{2,8}$/D', $language) === 1\n+                && preg_match('/^[a-z]{2,8}/D', $language) === 1\n                 && self::hasBundle($language);\n         } catch (IntlException) {\n             $isKnown = false;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "PregMatchRemoveFlags",
+    "file": "src/Formatter/MoneyLocaleFormatter.php",
+    "line": 253,
+    "diff": "@@ @@\n\n             $isKnown = $language !== null\n                 && $language !== 'root'\n-                && preg_match('/^[a-z]{2,8}$/D', $language) === 1\n+                && preg_match('/^[a-z]{2,8}$/', $language) === 1\n                 && self::hasBundle($language);\n         } catch (IntlException) {\n             $isKnown = false;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalAnd",
+    "file": "src/Formatter/MoneyLocaleFormatter.php",
+    "line": 278,
+    "diff": "@@ @@\n     {\n         $bundle = ResourceBundle::create($language, null);\n\n-        return $bundle !== null\n-            && $bundle->getErrorCode() !== U_USING_FALLBACK_WARNING\n+        return ($bundle !== null || $bundle->getErrorCode() !== U_USING_FALLBACK_WARNING)\n             && $bundle->getErrorCode() !== U_USING_DEFAULT_WARNING;\n     }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "FunctionCallRemoval",
+    "file": "src/IsoCurrencyProvider.php",
+    "line": 178,
+    "diff": "@@ @@\n                 }\n             }\n\n-            ksort($this->currencies);\n+\n\n             $this->isPartial = false;\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "FalseValue",
+    "file": "src/IsoCurrencyProvider.php",
+    "line": 180,
+    "diff": "@@ @@\n\n             ksort($this->currencies);\n\n-            $this->isPartial = false;\n+            $this->isPartial = true;\n         }\n\n         return $this->currencies;"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Identical",
+    "file": "src/IsoCurrencyProvider.php",
+    "line": 207,
+    "diff": "@@ @@\n             return $currencies[0];\n         }\n\n-        if ($count === 0) {\n+        if ($count !== 0) {\n             throw UnknownCurrencyException::noCurrencyForCountry($countryCode);\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Throw_",
+    "file": "src/IsoCurrencyProvider.php",
+    "line": 208,
+    "diff": "@@ @@\n         }\n\n         if ($count === 0) {\n-            throw UnknownCurrencyException::noCurrencyForCountry($countryCode);\n+            UnknownCurrencyException::noCurrencyForCountry($countryCode);\n         }\n\n         $currencyCodes = [];"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Foreach_",
+    "file": "src/IsoCurrencyProvider.php",
+    "line": 213,
+    "diff": "@@ @@\n\n         $currencyCodes = [];\n\n-        foreach ($currencies as $currency) {\n+        foreach ([] as $currency) {\n             $currencyCodes[] = $currency->getCurrencyCode();\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Money.php",
+    "line": 436,
+    "diff": "@@ @@\n         $step = $this->context->getStep();\n\n         $scale = $this->amount->getScale();\n-        $amount = $this->amount->withPointMovedRight($scale)->dividedBy($step, 0);\n+        $amount = $this->amount->withPointMovedRight($scale)->dividedBy($step, 1);\n\n         $q = $amount->quotient($that);\n         $q = $q->multipliedBy($step)->withPointMovedLeft($scale);"
+  },
+  {
+    "status": "Survived",
+    "mutator": "Throw_",
+    "file": "src/Money.php",
+    "line": 605,
+    "diff": "@@ @@\n     public function split(int $parts, SplitMode $mode): array\n     {\n         if (! $this->context->isFixedScale()) {\n-            throw ContextException::notFixedContext(__FUNCTION__);\n+            ContextException::notFixedContext(__FUNCTION__);\n         }\n\n         /** @phpstan-ignore smaller.alwaysFalse */"
+  },
+  {
+    "status": "Survived",
+    "mutator": "DecrementInteger",
+    "file": "src/Money.php",
+    "line": 621,
+    "diff": "@@ @@\n             SplitMode::Separate => AllocationMode::FloorSeparate,\n         };\n\n-        return $this->allocate(array_fill(0, $parts, 1), $allocationMode);\n+        return $this->allocate(array_fill(-1, $parts, 1), $allocationMode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Money.php",
+    "line": 621,
+    "diff": "@@ @@\n             SplitMode::Separate => AllocationMode::FloorSeparate,\n         };\n\n-        return $this->allocate(array_fill(0, $parts, 1), $allocationMode);\n+        return $this->allocate(array_fill(0, $parts, 2), $allocationMode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "IncrementInteger",
+    "file": "src/Money.php",
+    "line": 621,
+    "diff": "@@ @@\n             SplitMode::Separate => AllocationMode::FloorSeparate,\n         };\n\n-        return $this->allocate(array_fill(0, $parts, 1), $allocationMode);\n+        return $this->allocate(array_fill(1, $parts, 1), $allocationMode);\n     }\n\n     /**"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/Money.php",
+    "line": 686,
+    "diff": "@@ @@\n                 throw InvalidArgumentException::sameCurrencyRateNotOne();\n             }\n\n-            return self::create($this->amount, $currency, $context, $roundingMode);\n+\n         }\n\n         if ($exchangeRate->isNegativeOrZero()) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "FalseValue",
+    "file": "src/Money.php",
+    "line": 717,
+    "diff": "@@ @@\n      *\n      * @throws MoneyFormatException If the money cannot be formatted to the locale.\n      */\n-    public function formatToLocale(string $locale, CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol, bool $hideFractionIfWhole = false): string\n+    public function formatToLocale(string $locale, CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol, bool $hideFractionIfWhole = true): string\n     {\n         return (new MoneyLocaleFormatter($locale, $currencyDisplay, $hideFractionIfWhole))->format($this);\n     }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "UnwrapArrayValues",
+    "file": "src/Money.php",
+    "line": 775,
+    "diff": "@@ @@\n             throw InvalidArgumentException::allocateEmptyRatios();\n         }\n\n-        $ratios = array_values($ratios);\n+        $ratios = $ratios;\n         $ratios = array_map(BigRational::of(...), $ratios);\n\n         foreach ($ratios as $ratio) {"
+  },
+  {
+    "status": "Survived",
+    "mutator": "InstanceOf_",
+    "file": "src/MoneyBag.php",
+    "line": 109,
+    "diff": "@@ @@\n      */\n     public function isEqualTo(Monetary $that): bool\n     {\n-        if (! $that instanceof MoneyBag) {\n+        if ($that instanceof MoneyBag) {\n             $that = MoneyBag::of($that);\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalNot",
+    "file": "src/MoneyBag.php",
+    "line": 109,
+    "diff": "@@ @@\n      */\n     public function isEqualTo(Monetary $that): bool\n     {\n-        if (! $that instanceof MoneyBag) {\n+        if ($that instanceof MoneyBag) {\n             $that = MoneyBag::of($that);\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "FalseValue",
+    "file": "src/MoneyBag.php",
+    "line": 243,
+    "diff": "@@ @@\n      */\n     private static function accumulate(array $monies, Monetary $money, Closure $fn): array\n     {\n-        $sort = false;\n+        $sort = true;\n\n         foreach ($money->getMonies() as $containedMoney) {\n             $currency = $containedMoney->getCurrency();"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalOrAllSubExprNegation",
+    "file": "src/MoneyBag.php",
+    "line": 254,
+    "diff": "@@ @@\n             if ($result->isZero()) {\n                 unset($monies[$currencyCode]);\n             } else {\n-                $sort = $sort || ! isset($monies[$currencyCode]);\n+                $sort = !$sort || isset($monies[$currencyCode]);\n                 $monies[$currencyCode] = $result;\n             }\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "LogicalOrSingleSubExprNegation",
+    "file": "src/MoneyBag.php",
+    "line": 254,
+    "diff": "@@ @@\n             if ($result->isZero()) {\n                 unset($monies[$currencyCode]);\n             } else {\n-                $sort = $sort || ! isset($monies[$currencyCode]);\n+                $sort = !$sort || ! isset($monies[$currencyCode]);\n                 $monies[$currencyCode] = $result;\n             }\n         }"
+  },
+  {
+    "status": "Survived",
+    "mutator": "ReturnRemoval",
+    "file": "src/RationalMoney.php",
+    "line": 272,
+    "diff": "@@ @@\n                 throw InvalidArgumentException::sameCurrencyRateNotOne();\n             }\n\n-            return new self($this->amount, $currency);\n+\n         }\n\n         if ($exchangeRate->isNegativeOrZero()) {"
+  }
+]

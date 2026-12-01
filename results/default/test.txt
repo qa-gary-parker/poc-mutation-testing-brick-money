@@ -1,0 +1,9 @@
+ICU version: 77.1
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.21
+Configuration: ./subject/phpunit.xml
+
+Time: 00:01.083, Memory: 16.00 MB
+
+OK (1060 tests, 2079 assertions)

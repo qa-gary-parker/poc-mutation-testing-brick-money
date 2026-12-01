@@ -1,0 +1,5 @@
+{
+  "source": { "directories": ["src"] },
+  "logs": { "json": "infection-log.json" },
+  "mutators": { "@default": true }
+}

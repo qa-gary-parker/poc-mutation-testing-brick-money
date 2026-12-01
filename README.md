@@ -1,0 +1,68 @@
+# poc-mutation-testing-brick-money
+
+Infection on a real open-source PHP library: [brick/money](https://github.com/brick/money) at a pinned commit, with its own test suite unchanged. This is the demo repo for chapter 9 of [Mutation Testing for the AI Era](https://garyparker.dev/mutation-testing).
+
+## Result
+
+**The question:** Infection reports an MSI and a covered code MSI. When do they differ?
+
+**The answer:** by default, never. Infection 0.35.13 mutates only code that a test covers, so "Mutation Code Coverage" reads 100% and MSI equals covered MSI. Add `--with-uncovered` and it also mutates code no test runs. brick/money's suite then scores 82.98% MSI against 88.19% covered MSI.
+
+Survivors in an OSS subject are suite gaps, not bugs. Each one is a change to the code that no test noticed.
+
+| Run | Mutants | Killed | Survived | No coverage | MSI | Covered MSI | Mutation code coverage |
+|---|---|---|---|---|---|---|---|
+| `default` | 796 | 702 | 94 | 0 | 88.19% | 88.19% | 100% |
+| `--with-uncovered` | 846 | 702 | 94 | 50 | 82.98% | 88.19% | 94.09% |
+
+Covered MSI is 88.19% in both runs; only MSI changes. The 50 no-coverage mutants sit in 15 files:
+
+- `ExchangeRateNotFoundException` 10, `PdoProviderBuilder` 8, `InvalidArgumentException` 7, `MoneyLocaleFormatter` 7, `PdoProvider` 5.
+- 10 more files hold 13 between them.
+
+Each run ran twice. Both runs gave the same counts and the same mutants (compared by file, line, mutator and diff). The measure script fails if they differ.
+
+How the gap was made: no test file or assertion was edited. The suite is brick/money's own. The only change is one Infection flag. Other options considered: a scoped run (only `tests/MoneyTest.php`) or a class added to the subject. The flag is the smaller change, and it is what a reader would run on their own repo.
+
+Run times are not a claim from this repo. Local runs on a busy laptop gave 27-67 s. Quote times only from the CI runs of [`measure.yml`](.github/workflows/measure.yml).
+
+Limits: one library, one commit, Infection's `@default` mutators.
+
+## Survivors that tests would kill
+
+I wrote four tests against the pinned commit and re-ran Infection on the two files they target (`UnknownCurrencyException.php`, `CashContext.php`). 18 of 20 mutants in those files die. The tests are not in this repo and no upstream PR is open.
+
+- `IsoCurrencyProvider::getCurrency('XYZ')`: assert the message `Unknown currency code: XYZ.` (kills 5 survivors).
+- `getCurrencyByNumericCode(999999)`: assert `Unknown numeric currency code: 999999.` (5).
+- `getCurrencyForCountry('XX')`: assert `No currency found for country XX.` (5).
+- `CashContext::isEqualTo`: same step is true, different step is false, other context type is false (3).
+- Not killable: the two `CashContext::applyTo` survivors on the `step === 1` fast path. Both return the same value as the general path (equivalent mutants).
+- The same message pattern covers most of the 17 no-coverage mutants in `ExchangeRateNotFoundException` and `InvalidArgumentException`.
+
+## Run it again
+
+```bash
+scripts/setup.sh                    # clones brick/money at the pinned commit, installs it and Infection
+scripts/measure.sh default          # rewrites results/default/
+scripts/measure.sh with-uncovered   # rewrites results/with-uncovered/
+```
+
+Needs PHP 8.3 with `dom`, `intl`, `pdo_sqlite`, `mbstring`, a coverage driver (PCOV), Composer 2 and `jq`.
+
+## Files
+
+- [`scripts/setup.sh`](scripts/setup.sh): fetches brick/money at [`93f145c`](https://github.com/brick/money/tree/93f145c6c9f5b58160e2967088e7e083722e28cc) into `subject/` (git-ignored), then installs its locked dependencies and `tools/`.
+- [`tools/composer.json`](tools/composer.json) and `composer.lock`: pin Infection 0.35.13.
+- [`config/infection.json5`](config/infection.json5): mutates `src`, default mutators, JSON log.
+- [`scripts/measure.sh`](scripts/measure.sh): runs the suite once, runs Infection twice, fails if the runs differ, writes `results/<scenario>/`.
+- `results/<scenario>/`: `summary.json` (the numbers above), `mutants.json` (every survivor and no-coverage mutant with its diff), `test.txt`, `infection-1.txt`, `infection-2.txt`, `env.json` (versions, machine, local run times).
+- [`.github/workflows/measure.yml`](.github/workflows/measure.yml): runs both scenarios and fails if `summary.json` or `mutants.json` changes.
+
+## Method
+
+- Tools: Infection 0.35.13, PHPUnit 11.5.58 (brick/money's own lock file), PHP 8.3.21, PCOV, macOS arm64, as recorded in `results/*/env.json`.
+- The series spec pins PHPUnit 13.4.8. That release needs PHP 8.5.12 or later, and brick/money requires `^11.0`, so the subject's locked 11.5.58 is used.
+- Infection uses `--threads=max`. MSI = (killed + timeouts) / all mutants. Covered MSI leaves out no-coverage mutants.
+- Infection 0.35.13 prints test-writing guidance when it detects an AI agent. The numbers are unaffected.
+
+brick/money is MIT licensed. This is a proof of concept and not a maintained library.

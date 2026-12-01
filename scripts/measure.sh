@@ -23,7 +23,7 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 clean() { sed -E "s#$ROOT#.#g; s#$HOME#~#g; s#/(private/)?(var|tmp)/[^ ]*/infection/#/tmp/infection/#g"; }
 
 cd "$ROOT/subject"
-vendor/bin/phpunit --no-progress | clean > "$OUT/test.txt"
+vendor/bin/phpunit --no-progress 2>&1 | clean > "$OUT/test.txt" || { cat "$OUT/test.txt" >&2; exit 1; }
 
 times=()
 for i in $(seq "$RUNS"); do

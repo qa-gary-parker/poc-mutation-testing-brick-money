@@ -13,7 +13,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: dom, intl, pdo, pdo_sqlite, mbstring
+          extensions: dom, intl-77.1, pdo, pdo_sqlite, mbstring
           coverage: pcov
           tools: composer:v2
       - run: scripts/setup.sh

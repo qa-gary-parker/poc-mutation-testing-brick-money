@@ -47,7 +47,7 @@ scripts/measure.sh default          # rewrites results/default/
 scripts/measure.sh with-uncovered   # rewrites results/with-uncovered/
 ```
 
-Needs PHP 8.3 with `dom`, `intl`, `pdo_sqlite`, `mbstring`, a coverage driver (PCOV), Composer 2 and `jq`.
+Needs PHP 8.3 with `dom`, `intl` (ICU 77.1: ICU 78 changes the `de_CH` thousands separator and fails 3 tests), `pdo_sqlite`, `mbstring`, a coverage driver (PCOV), Composer 2 and `jq`.
 
 ## Files
 

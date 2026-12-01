@@ -47,7 +47,7 @@ scripts/measure.sh default          # rewrites results/default/
 scripts/measure.sh with-uncovered   # rewrites results/with-uncovered/
 ```
 
-Needs PHP 8.3 with `dom`, `intl` (ICU 77.1: ICU 78 changes the `de_CH` thousands separator and fails 3 tests), `pdo_sqlite`, `mbstring`, a coverage driver (PCOV), Composer 2 and `jq`.
+Needs PHP 8.3 with `dom`, `intl` (ICU 77.1: ICU 78 changes the `de_CH` thousands separator and fails 3 tests), `pdo_sqlite`, `mbstring`, a coverage driver (PCOV), `zend.assertions=1`, Composer 2 and `jq`. With assertions compiled out (`-1`, the production default) one `assert()` mutant in `PdoProvider.php` is not covered, so the counts change by one.
 
 ## Files
 
@@ -61,7 +61,7 @@ Needs PHP 8.3 with `dom`, `intl` (ICU 77.1: ICU 78 changes the `de_CH` thousands
 
 ## Method
 
-- Tools: Infection 0.35.13, PHPUnit 11.5.58 (brick/money's own lock file), PHP 8.3.21, PCOV, macOS arm64, as recorded in `results/*/env.json`.
+- Tools: Infection 0.35.13, PHPUnit 11.5.58 (brick/money's own lock file), PHP 8.3.21 with `zend.assertions=1`, PCOV, macOS arm64, as recorded in `results/*/env.json`.
 - The series spec pins PHPUnit 13.4.8. That release needs PHP 8.5.12 or later, and brick/money requires `^11.0`, so the subject's locked 11.5.58 is used.
 - Infection uses `--threads=max`. MSI = (killed + timeouts) / all mutants. Covered MSI leaves out no-coverage mutants.
 - Infection 0.35.13 prints test-writing guidance when it detects an AI agent. The numbers are unaffected.

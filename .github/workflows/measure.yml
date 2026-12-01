@@ -15,6 +15,7 @@ jobs:
           php-version: '8.3'
           extensions: dom, intl-77.1, pdo, pdo_sqlite, mbstring
           coverage: pcov
+          ini-values: zend.assertions=1
           tools: composer:v2
       - run: scripts/setup.sh
       - run: scripts/measure.sh default

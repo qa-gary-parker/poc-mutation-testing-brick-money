@@ -19,6 +19,7 @@ case "$SCENARIO" in
 esac
 cp "$ROOT/config/infection.json5" "$ROOT/subject/infection.json5"
 
+[ "$(php -r 'echo ini_get("zend.assertions");')" = 1 ] || { echo "zend.assertions must be 1: assert() calls are mutated and killed only when enabled" >&2; exit 1; }
 rm -rf "$OUT"; mkdir -p "$OUT"
 clean() { sed -E "s#$ROOT#.#g; s#$HOME#~#g; s#/(private/)?(var|tmp)/[^ ]*/infection/#/tmp/infection/#g"; }
 
@@ -57,10 +58,10 @@ jq '.mutants' "$OUT/run-1.json" > "$OUT/mutants.json"
 rm "$OUT/run-1.json" "$OUT/run-2.json"
 
 jq -n --arg date "$(date +%F)" --arg php "$(php -r 'echo PHP_VERSION;')" --arg os "$(uname -sr) $(uname -m)" \
-  --arg infection "$(php "$INFECTION" --version | sed -E 's/.*version //')" \
+  --arg assertions "$(php -r 'echo ini_get("zend.assertions");')" --arg infection "$(php "$INFECTION" --version | sed -E 's/.*version //')" \
   --arg phpunit "$(composer show --working-dir="$ROOT/subject" phpunit/phpunit 2>/dev/null | awk '/^versions/{print $4}' | tr -d '*,')" \
   --arg cpu "$(sysctl -n machdep.cpu.brand_string 2>/dev/null || grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs) x $(getconf _NPROCESSORS_ONLN)" \
   --arg times "${times[*]}" \
-  '{date: $date, php: $php, infection: $infection, phpunit: $phpunit, os: $os, cpu: $cpu, infectionSeconds: ($times | split(" ") | map(tonumber)), note: "Local run. Quote run times only from CI."}' > "$OUT/env.json"
+  '{date: $date, php: $php, zendAssertions: ($assertions | tonumber), infection: $infection, phpunit: $phpunit, os: $os, cpu: $cpu, infectionSeconds: ($times | split(" ") | map(tonumber)), note: "Local run. Quote run times only from CI."}' > "$OUT/env.json"
 
 jq -r '"\(.scenario): \(.mutants) mutants, MSI \(.msi)%, covered MSI \(.coveredMsi)%, survived \(.survived), no coverage \(.noCoverage)"' "$OUT/summary.json"

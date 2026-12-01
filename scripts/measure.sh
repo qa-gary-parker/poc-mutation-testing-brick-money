@@ -31,8 +31,8 @@ for i in $(seq "$RUNS"); do
   start=$(date +%s)
   php -d memory_limit=-1 "$INFECTION" --threads=max --no-progress --no-interaction ${FLAGS[@]+"${FLAGS[@]}"} 2>&1 | clean > "$OUT/infection-$i.txt" || true
   times+=($(( $(date +%s) - start )))
-  jq --arg root "$ROOT/subject/" '
-    def slim(status): map({status: status, mutator: .mutator.mutatorName, file: (.mutator.originalFilePath | ltrimstr($root)), line: .mutator.originalStartLine, diff: .diff});
+  jq '
+    def slim(status): map({status: status, mutator: .mutator.mutatorName, file: (.mutator.originalFilePath | sub("^.*/subject/"; "")), line: .mutator.originalStartLine, diff: .diff});
     { stats: .stats,
       mutants: ((.escaped | slim("Survived")) + (.uncovered | slim("NoCoverage")) + (.timeouted | slim("Timeout")) + (.errored | slim("Error")))
         | sort_by(.file, .line, .mutator, .diff) }' infection-log.json > "$OUT/run-$i.json"

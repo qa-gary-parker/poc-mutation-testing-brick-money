@@ -19,8 +19,9 @@ jobs:
       - run: scripts/setup.sh
       - run: scripts/measure.sh default
       - run: scripts/measure.sh with-uncovered
+      - run: scripts/candidates.sh
       - name: Results match the committed summaries
-        run: git diff --exit-code results/default/summary.json results/with-uncovered/summary.json results/default/mutants.json results/with-uncovered/mutants.json
+        run: git diff --exit-code results/default/summary.json results/with-uncovered/summary.json results/default/mutants.json results/with-uncovered/mutants.json results/upstream-candidates/summary.json
       - name: Run times
         if: always()
         run: |

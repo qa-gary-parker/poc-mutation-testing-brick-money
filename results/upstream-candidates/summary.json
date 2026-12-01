@@ -1,0 +1,18 @@
+{
+  "files": [
+    "src/Exception/UnknownCurrencyException.php",
+    "src/Context/CashContext.php"
+  ],
+  "before": {
+    "mutants": 34,
+    "killed": 14,
+    "survived": 19,
+    "noCoverage": 1
+  },
+  "after": {
+    "mutants": 34,
+    "killed": 31,
+    "survived": 2,
+    "noCoverage": 1
+  }
+}

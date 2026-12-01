@@ -30,13 +30,13 @@ Limits: one library, one commit, Infection's `@default` mutators.
 
 ## Survivors that tests would kill
 
-I wrote four tests against the pinned commit and re-ran Infection on the two files they target (`UnknownCurrencyException.php`, `CashContext.php`). 18 of 20 mutants in those files die. The tests are not in this repo and no upstream PR is open.
+Four tests are in [`upstream-candidates/CandidateTest.php`](upstream-candidates/CandidateTest.php). They pass on the pinned commit. `scripts/candidates.sh` adds them to the subject and reruns Infection with `--with-uncovered` on the two files they target (`UnknownCurrencyException.php`, `CashContext.php`). Of 20 undetected mutants, 17 die: 14 killed before, 31 after, out of 34. Output: [`results/upstream-candidates/summary.json`](results/upstream-candidates/summary.json). No upstream PR is open.
 
 - `IsoCurrencyProvider::getCurrency('XYZ')`: assert the message `Unknown currency code: XYZ.` (kills 5 survivors).
 - `getCurrencyByNumericCode(999999)`: assert `Unknown numeric currency code: 999999.` (5).
 - `getCurrencyForCountry('XX')`: assert `No currency found for country XX.` (5).
 - `CashContext::isEqualTo`: same step is true, different step is false, other context type is false (3).
-- Not killable: the two `CashContext::applyTo` survivors on the `step === 1` fast path. Both return the same value as the general path (equivalent mutants).
+- Still undetected: the two `CashContext::applyTo` survivors on the `step === 1` fast path (equivalent mutants: same value as the general path) and one NoCoverage mutant in `CashContext`.
 - The same message pattern covers most of the 17 no-coverage mutants in `ExchangeRateNotFoundException` and `InvalidArgumentException`.
 
 ## Run it again
@@ -54,6 +54,7 @@ Needs PHP 8.3 with `dom`, `intl`, `pdo_sqlite`, `mbstring`, a coverage driver (P
 - [`scripts/setup.sh`](scripts/setup.sh): fetches brick/money at [`93f145c`](https://github.com/brick/money/tree/93f145c6c9f5b58160e2967088e7e083722e28cc) into `subject/` (git-ignored), then installs its locked dependencies and `tools/`.
 - [`tools/composer.json`](tools/composer.json) and `composer.lock`: pin Infection 0.35.13.
 - [`config/infection.json5`](config/infection.json5): mutates `src`, default mutators, JSON log.
+- [`scripts/candidates.sh`](scripts/candidates.sh): runs the candidate tests and writes `results/upstream-candidates/`.
 - [`scripts/measure.sh`](scripts/measure.sh): runs the suite once, runs Infection twice, fails if the runs differ, writes `results/<scenario>/`.
 - `results/<scenario>/`: `summary.json` (the numbers above), `mutants.json` (every survivor and no-coverage mutant with its diff), `test.txt`, `infection-1.txt`, `infection-2.txt`, `env.json` (versions, machine, local run times).
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): runs both scenarios and fails if `summary.json` or `mutants.json` changes.

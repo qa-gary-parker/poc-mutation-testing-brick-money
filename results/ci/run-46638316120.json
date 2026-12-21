@@ -1,0 +1,18 @@
+{
+  "run": "https://github.com/qa-gary-parker/poc-mutation-testing-brick-money/actions/runs/46638316120",
+  "commit": "10261a8",
+  "runner": {
+    "image": "ubuntu-26.04",
+    "cpu": "AMD EPYC 9V45 96-Core Processor x 2"
+  },
+  "infection": "0.35.13",
+  "infectionSeconds": {
+    "default": [95, 85],
+    "with-uncovered": [85, 82]
+  },
+  "stepSeconds": {
+    "default": 182,
+    "with-uncovered": 167
+  },
+  "jobSeconds": 377
+}

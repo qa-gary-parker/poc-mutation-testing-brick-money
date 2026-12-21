@@ -64,6 +64,5 @@ Needs PHP 8.3 with `dom`, `intl` (ICU 77.1: ICU 78 changes the `de_CH` thousands
 - Tools: Infection 0.35.13, PHPUnit 11.5.58 (brick/money's own lock file), PHP 8.3.21 with `zend.assertions=1`, PCOV, macOS arm64, as recorded in `results/*/env.json`.
 - The series spec pins PHPUnit 13.4.8. That release needs PHP 8.5.12 or later, and brick/money requires `^11.0`, so the subject's locked 11.5.58 is used.
 - Infection uses `--threads=max`. MSI = (killed + timeouts) / all mutants. Covered MSI leaves out no-coverage mutants.
-- Infection 0.35.13 prints test-writing guidance when it detects an AI agent. The numbers are unaffected.
 
 brick/money is MIT licensed. This is a proof of concept and not a maintained library.

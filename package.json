@@ -1,0 +1,9 @@
+{
+  "name": "poc-mutation-testing-brick-money-video",
+  "private": true,
+  "type": "module",
+  "description": "Walkthrough recorder only; the experiment itself is PHP (see README).",
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

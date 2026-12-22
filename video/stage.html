@@ -1,0 +1,362 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=block');
+:root{--ink:#0B0D0C;--panel:#111412;--fg:#E6E8E3;--muted:#8A9088;--pass:#3FB950;--fail:#F85149;--warn:#F2C94C;--blue:#58A6FF;--line:#262A27}
+*{margin:0;padding:0;box-sizing:border-box}
+*{font-variant-ligatures:none!important}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink);color:var(--fg);font-family:'IBM Plex Sans',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+#top{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;gap:18px;padding:0 48px;border-bottom:1px solid var(--line);font:700 26px 'JetBrains Mono',monospace}
+#top i{width:16px;height:16px;border-radius:8px;background:var(--pass)}
+#chapn{color:var(--pass)}
+#top .right{margin-left:auto;color:var(--muted);font-weight:400}
+#main{position:absolute;left:0;right:0;top:72px;bottom:104px;padding:32px 48px;display:flex;gap:28px}
+#cap{position:absolute;left:0;right:0;bottom:0;height:104px;display:flex;align-items:center;justify-content:center;padding:0 48px;border-top:1px solid var(--pass);font:700 40px/1.2 'JetBrains Mono',monospace;text-align:center}
+.pane{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar{display:flex;align-items:center;gap:14px;height:62px;flex:none;padding:0 22px;border-bottom:1px solid var(--line);font:700 24px 'JetBrains Mono',monospace}
+.bar .tag{padding:4px 12px;border-radius:8px;background:#1B211D}
+.bar .tok{margin-left:auto;color:var(--warn)}
+.body{flex:1;overflow:hidden;padding:18px 24px;font:400 24px/1.45 'JetBrains Mono',monospace}
+.big .body{font-size:36px;padding:36px 44px}
+.big .cmd{margin-top:22px}
+.mid .body{font-size:30px}
+.dense .body{font-size:19px}
+.fit .body{line-height:1.35}
+.fit .body div{min-height:0}
+.fit .body div:empty{min-height:.5em}
+.body div{white-space:pre-wrap;word-break:break-word;min-height:1.45em}
+.cmd{color:var(--fg);font-weight:700;margin-top:10px}
+.cmd::before{content:'$ ';color:var(--pass)}
+.cmd.call::before{content:'→ ';color:var(--blue)}
+.o{color:#AEB4AB}
+.add{color:var(--warn);font-weight:700}
+.hl{background:#1F3A22;color:#fff;box-shadow:-24px 0 0 #1F3A22,24px 0 0 #1F3A22}
+.shot{flex:0 0 44%;align-self:center}
+.shot .url{font-weight:400;color:var(--muted);font-size:21px}
+.shot img{width:100%;display:block}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 80px;animation:in .35s both}
+.card h1{font:700 68px/1.1 'JetBrains Mono',monospace;letter-spacing:-.03em}
+.card h2{font:600 44px/1.25 'IBM Plex Sans',sans-serif;margin-top:28px}
+.card p{font:400 36px/1.4 'IBM Plex Sans',sans-serif;color:var(--muted);margin-top:26px}
+.card blockquote{font:400 42px/1.45 'IBM Plex Sans',sans-serif;border-left:6px solid var(--pass);padding-left:36px}
+.card .src{font:400 26px 'JetBrains Mono',monospace;color:var(--muted);margin-top:30px}
+.card li{list-style:none;font:600 40px/1.3 'IBM Plex Sans',sans-serif;margin-top:30px;padding-left:64px;position:relative;animation:in .35s both}
+.card li b{position:absolute;left:0;color:var(--pass);font-family:'JetBrains Mono',monospace}
+.card li b.r{color:var(--fail)}.card li b.w{color:var(--warn)}.card li b.b{color:var(--blue)}.card li b.m{color:var(--muted)}
+.card li span{display:block;font:400 28px/1.35 'JetBrains Mono',monospace;color:var(--muted);margin-top:8px}
+mark{background:none;color:var(--muted);transition:color .4s,background .4s;padding:2px 6px;border-radius:6px}
+mark.on{background:#1F3A22;color:#fff}
+.g{color:var(--pass)}.r{color:var(--fail)}.w{color:var(--warn)}.b{color:var(--blue)}.m{color:var(--muted)}
+.cols{display:flex;gap:28px;margin-top:44px}
+.col{flex:1;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:30px 32px}
+.col b{display:block;font:700 46px 'JetBrains Mono',monospace}
+.col span{display:block;font:400 28px/1.35 'IBM Plex Sans',sans-serif;color:var(--muted);margin-top:12px}
+.chart{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 40px;animation:in .35s both}
+.chart h3{font:700 48px 'JetBrains Mono',monospace;margin-bottom:8px}
+.chart .sub{font:400 30px 'IBM Plex Sans',sans-serif;color:var(--muted);margin-bottom:20px}
+.row{display:flex;align-items:center;gap:24px;margin-top:12px;font:700 32px 'JetBrains Mono',monospace;animation:in .35s both}
+.row .lab{flex:0 0 480px;font-weight:400}
+.row .track{flex:1;height:40px}
+.row .fill{height:100%;width:0;border-radius:6px;transition:width .9s cubic-bezier(.2,.7,.2,1);min-width:4px}
+.row .track.rng{display:flex}.row .rng .fill{border-radius:6px 0 0 6px}.row .rng .fill+.fill{opacity:.35;border-radius:0 6px 6px 0;min-width:0}
+.row .rng~.val{flex-basis:300px}
+.row .note{display:block;font:400 24px 'IBM Plex Sans',sans-serif;color:var(--muted)}
+.row .val{flex:0 0 230px;text-align:right}
+.group{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font:700 26px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.code .body div{white-space:pre}
+.shot img{image-rendering:auto}
+.shot .pic{position:relative}
+.shot.wide{flex:none;margin:0 auto}
+.shot.wide img{width:auto;height:auto;max-width:1822px;max-height:776px}
+.shot.full img{height:776px}
+.ring{position:absolute;border:4px solid var(--warn);border-radius:10px;box-shadow:0 0 0 9999px rgba(11,13,12,.55);animation:in .35s both}
+.ring.lite{box-shadow:none}
+.shot.wide .pic{overflow:hidden}
+.stack{flex:1;height:40px;display:flex;gap:3px}
+.stack div{height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1);border-radius:4px}
+.key{display:flex;gap:36px;margin-top:22px;font:400 26px 'IBM Plex Sans',sans-serif;color:var(--muted)}
+.key i{display:inline-block;width:20px;height:20px;border-radius:4px;margin-right:10px;vertical-align:-3px}
+.seq{display:flex;align-items:center;gap:8px;margin-top:14px;font:700 30px 'JetBrains Mono',monospace;animation:in .35s both}
+.seq .lab{flex:0 0 330px;font-weight:400;color:var(--muted)}
+.seq i{font-style:normal;flex:0 0 150px;height:58px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.seq i.d{border-color:var(--warn);background:#2A2614}
+.del{color:var(--fail)}.ins{color:var(--pass)}
+.grid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 40px;animation:in .35s both}
+.grid h3{font:700 48px 'JetBrains Mono',monospace;margin-bottom:8px}
+.grid .sub{font:400 30px 'IBM Plex Sans',sans-serif;color:var(--muted);margin-bottom:28px}
+.grow{display:flex;align-items:center;gap:24px;margin-top:18px;font:700 30px 'JetBrains Mono',monospace;transition:opacity .4s}
+.grow .lab{flex:0 0 260px;font-weight:400}
+.grow .val{flex:0 0 300px;text-align:right}
+.cells{flex:1;display:flex;gap:28px}
+.cells .grp{flex:var(--n);display:flex;gap:4px;transition:opacity .4s}
+.cells i{flex:1;height:58px;border-radius:4px;background:var(--line);transition:background .3s}
+.cells i.K{background:var(--pass)}.cells i.S{background:var(--fail)}
+.ghead .grp{height:auto;font:400 24px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap;justify-content:center}
+.dim{opacity:.18!important}
+.row{transition:opacity .4s}
+.chart.wide .row .lab{flex-basis:600px}
+.chart.wide .row .val{flex-basis:420px}
+.tl .grow{margin-top:10px}
+.tl .grow .lab{flex-basis:330px}
+.tl .grow .val{flex-basis:220px}
+.tl .tr{flex:1;position:relative;height:44px;background:#161A17;border-radius:4px}
+.tl .tr i{position:absolute;top:5px;bottom:5px;border-radius:3px;opacity:0;transition:opacity .25s}
+.tl .tr i.on{opacity:1}
+.tl .tlaxis .tr{height:30px;background:none;font:400 22px 'JetBrains Mono',monospace;color:var(--muted)}
+.tl .tlaxis .tr b{position:absolute;font-weight:400;white-space:nowrap;transform:translateX(-50%)}
+.tl .tlaxis .tr b:last-child{transform:translateX(-100%)}
+.tl.dense .grow{margin-top:5px;font-size:22px}
+.tl.dense .tr{height:30px}
+.tl.dense .tr i{top:4px;bottom:4px}
+.chart.top{justify-content:flex-start;padding-top:8px}
+.chart.hero{justify-content:flex-start;padding-top:26px}
+.hero h3{font-size:60px}.hero .sub{font-size:34px}
+.hero .tiles{gap:7px;margin:14px 0 30px}
+.hero .row{font-size:38px;margin-top:8px}.hero .row .stack{height:66px}
+.hero .ex{font-size:44px;margin-top:8px}
+.hero .eq{font-size:76px;margin-top:40px}
+.hero .q{font-size:50px;margin-top:30px}
+.chart.xval .row .val{flex-basis:620px}
+#main.col{flex-direction:column}
+.tiles{display:grid;grid-template-columns:repeat(var(--cols,47),1fr);gap:6px;margin:6px 0 10px}
+.tiles.fine{gap:4px}
+.tiles i{aspect-ratio:1;border-radius:4px;background:#39403B;transition:background .4s,opacity .4s}
+.tiles i.K{background:var(--pass)}.tiles i.S{background:var(--fail)}.tiles i.T{background:var(--warn)}.tiles i.H{background:var(--blue)}
+.tiles i.N{background:var(--warn)}.tiles i.o{opacity:0}
+.tiles i.d{opacity:.22}
+.ptrack{position:relative;height:104px;background:#161A17;border-radius:6px;overflow:hidden}
+.ptrack i{position:absolute;top:0;bottom:0;transition:opacity .4s}
+.ptrack i.d{opacity:.16}
+.paxis{position:relative;height:34px;margin:8px 0 6px;font:400 22px 'JetBrains Mono',monospace;color:var(--muted)}
+.paxis b{position:absolute;font-weight:400;white-space:nowrap;transform:translateX(-50%)}
+.paxis b:first-child{transform:none}
+.say{font:400 32px/1.35 'IBM Plex Sans',sans-serif;color:var(--muted);margin-top:22px;animation:in .35s both}
+.say b{color:var(--fg);font-weight:600}
+.ex{font:400 32px/1.4 'JetBrains Mono',monospace;margin-top:22px;animation:in .35s both}
+.q{font:700 46px/1.2 'IBM Plex Sans',sans-serif;margin-top:28px;animation:in .35s both}
+.eq{font:700 52px/1.2 'JetBrains Mono',monospace;margin-top:30px;white-space:pre;animation:in .35s both}
+.hl.del{background:#3A1F1F;box-shadow:-24px 0 0 #3A1F1F,24px 0 0 #3A1F1F}
+#end{position:absolute;inset:0;background:var(--ink);padding:112px 128px;font:36px/1.3 'JetBrains Mono',monospace;display:none}
+#end .k{margin-top:52px;color:var(--muted);font-size:24px;letter-spacing:.12em;text-transform:uppercase}
+#end .v{margin-top:16px;white-space:pre-line}
+#end .brand{display:flex;align-items:center;gap:16px;color:var(--pass);font-size:30px;margin-bottom:72px}
+#end .brand i{width:20px;height:20px;border-radius:10px;background:var(--pass)}
+#end .sum{position:absolute;left:128px;bottom:96px;color:var(--muted);font-size:26px}
+</style></head><body>
+<div id="top"><i></i><span id="chapn"></span><span id="chap"></span><span class="right">infection 0.35 on phpunit 11.5</span></div>
+<div id="main"></div>
+<div id="cap"></div>
+<div id="end"></div>
+<script>
+const main = document.getElementById('main');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fmt = (n) => n.toLocaleString('en-US');
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const panes = {};
+const COLORS = { pass: '#3FB950', fail: '#F85149', warn: '#F2C94C', blue: '#58A6FF', muted: '#8A9088' };
+
+// A pane that scrolls shows whole lines only: the padding becomes margin, the scroll stops on a line top,
+// and the height ends on the bottom of the last line that fits, so no line is cut at either edge.
+// Lines differ in height (a blank line in a .fit pane is half a line), so the height follows the scroll position
+function scrollTo(body, y) {
+  if (body.scrollHeight <= body.clientHeight + 1 && !body.dataset.fit) return;
+  const lines = [...body.children];
+  if (!body.dataset.fit) {
+    const cs = getComputedStyle(body);
+    const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+    body.dataset.fit = JSON.stringify({ pt, room: body.clientHeight - pt - pb, box: body.clientHeight });
+    Object.assign(body.style, { flex: 'none', paddingTop: '0', paddingBottom: '0', marginTop: pt + 'px' });
+  }
+  const { pt, room, box } = JSON.parse(body.dataset.fit);
+  const origin = body.getBoundingClientRect().top - body.scrollTop;
+  const rects = lines.map((l) => l.getBoundingClientRect());
+  const tops = rects.map((r) => r.top - origin), bottoms = rects.map((r) => r.bottom - origin);
+  const end = bottoms[bottoms.length - 1];
+  const fits = tops.filter((t, i) => i === 0 || end - tops[i - 1] > room + 0.5);
+  const start = fits.reduce((best, t) => (Math.abs(t - y) < Math.abs(best - y) ? t : best), 0);
+  const h = Math.max(0, ...bottoms.map((b) => b - start).filter((d) => d <= room + 0.5)) || room;
+  Object.assign(body.style, { height: h + 'px', marginBottom: box - pt - h + 'px' });
+  body.scrollTop = start;
+}
+
+const show = (v, to, digits) => (digits != null ? v.toFixed(digits) : Number.isInteger(to) ? fmt(Math.round(v)) : v.toFixed(1));
+async function count(node, from, to, ms, prefix = '', digits) {
+  const t0 = performance.now();
+  while (true) {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    const v = from + (to - from) * k;
+    node.textContent = prefix + show(v, to, digits);
+    if (k === 1) return;
+    await sleep(40);
+  }
+}
+
+window.S = {
+  chapter(n, title) { document.getElementById('chapn').textContent = String(n).padStart(2, '0'); document.getElementById('chap').textContent = title; },
+  caption(t) { document.getElementById('cap').textContent = t; },
+  clear() { main.innerHTML = ''; main.className = ''; for (const k in panes) delete panes[k]; },
+  layout(cls) { main.className = cls; },
+  term(id, tag, color, cls) {
+    const p = el('div', 'pane' + (cls ? ' ' + cls : ''));
+    p.innerHTML = `<div class="bar"><span class="tag" style="color:${COLORS[color]}">${tag}</span><span class="tok"></span></div><div class="body"></div>`;
+    main.appendChild(p);
+    panes[id] = { body: p.querySelector('.body'), tok: p.querySelector('.tok'), total: 0 };
+  },
+  shot(src, url, cls) {
+    const p = el('div', 'pane shot' + (cls ? ' ' + cls : ''));
+    p.innerHTML = `<div class="bar"><span class="url">${url}</span></div><div class="pic"><img src="${src}"></div>`;
+    main.appendChild(p);
+  },
+  wipe(id) { panes[id].body.innerHTML = ''; panes[id].total = 0; panes[id].tok.textContent = ''; },
+  async type(id, text, call) {
+    const { body } = panes[id];
+    const line = body.appendChild(el('div', 'cmd' + (call ? ' call' : '')));
+    body.scrollTop = body.scrollHeight;
+    for (const ch of text) { line.textContent += ch; await sleep(22); }
+    body.scrollTop = body.scrollHeight;
+  },
+  // Called before each step: the step's first mark clears the marks of earlier steps
+  fresh() { window.freshMarks = true; },
+  mark(id, needle) {
+    if (window.freshMarks) { main.querySelectorAll('.hl').forEach((l) => l.classList.remove('hl')); window.freshMarks = false; }
+    const { body } = panes[id];
+    const line = [...body.children].reverse().find((d) => d.textContent.includes(needle));
+    if (!line) throw new Error('no line with ' + needle);
+    line.classList.add('hl');
+    scrollTo(body, Math.max(0, line.offsetTop - body.offsetTop - body.clientHeight / 2));
+  },
+  // Plain text lines in a pane, no token counter
+  code(id, text, cls) {
+    const p = panes[id];
+    for (const l of text.replace(/\n+$/, '').split('\n')) p.body.appendChild(el('div', cls || 'o')).textContent = l;
+    scrollTo(p.body, p.body.scrollHeight);
+  },
+  label(id, text, color) { panes[id].tok.innerHTML = `<span style="color:${COLORS[color] || color}">${text}</span>`; },
+  // Box [x, y, w, h] in % of the last screenshot; dims the rest. Replaces the previous ring.
+  ring(box, color, lite) {
+    const pics = main.querySelectorAll('.pic');
+    const pic = pics[pics.length - 1];
+    pic.querySelectorAll('.ring').forEach((r) => r.remove());
+    const r = pic.appendChild(el('div', 'ring' + (lite ? ' lite' : '')));
+    Object.assign(r.style, { left: box[0] + '%', top: box[1] + '%', width: box[2] + '%', height: box[3] + '%', borderColor: COLORS[color] || COLORS.warn });
+  },
+  // Highlights line n (0-based) of a pane, for repeated lines that a needle cannot tell apart
+  markn(id, n) {
+    if (window.freshMarks) { main.querySelectorAll('.hl').forEach((l) => l.classList.remove('hl')); window.freshMarks = false; }
+    panes[id].body.children[n].classList.add('hl');
+  },
+  // Rows of numbered cells: [label, [[text, color, differs], ...]]
+  seq(title, sub, rows) {
+    const c = el('div', 'chart', `<h3>${title}</h3><div class="sub">${sub}</div>`);
+    for (const [label, cells] of rows) c.appendChild(el('div', 'seq', `<span class="lab">${label}</span>` + cells.map(([t, col, d]) => `<i class="${d ? 'd' : ''}" style="color:${COLORS[col]}">${t}</i>`).join('')));
+    main.appendChild(c);
+  },
+  // Mutants as squares: groups [[label, count]], rows [[label, 'K'|'S'|'.' per mutant, value]]
+  async grid(title, sub, groups, rows) {
+    const g = el('div', 'grid', `<h3>${title}</h3><div class="sub">${sub}</div>`);
+    const cells = (fn) => `<span class="cells">${groups.map(([, n], gi) => `<span class="grp" style="--n:${n}">${fn(gi, n)}</span>`).join('')}</span>`;
+    g.appendChild(el('div', 'grow ghead', `<span class="lab"></span>${cells((gi) => groups[gi][0])}<span class="val"></span>`));
+    for (const [label] of rows) g.appendChild(el('div', 'grow', `<span class="lab">${label}</span>${cells((gi, n) => '<i></i>'.repeat(n))}<span class="val"></span>`));
+    main.appendChild(g);
+    await sleep(80);
+    const rowEls = [...g.querySelectorAll('.grow:not(.ghead)')];
+    for (const [r, [, marks, val]] of rows.entries()) {
+      const is = rowEls[r].querySelectorAll('i');
+      [...marks].forEach((m, i) => { if (m !== '.') is[i].classList.add(m); });
+      rowEls[r].querySelector('.val').innerHTML = val ?? '';
+      await sleep(120);
+    }
+  },
+  // Attempts on one time axis: rows [[label, [[startMs, durationMs, color], ...], value]]; bars appear in start order
+  async timeline(title, sub, rows, max, cls) {
+    const t = el('div', 'grid tl' + (cls ? ' ' + cls : ''), `<h3>${title}</h3><div class="sub">${sub}</div>`);
+    const ticks = Array.from({ length: Math.floor(max / 1000) + 1 }, (_, s) => `<b style="left:${(s * 1000 / max) * 100}%">${s} s</b>`).join('');
+    t.appendChild(el('div', 'grow ghead tlaxis', `<span class="lab"></span><span class="tr">${ticks}</span><span class="val"></span>`));
+    for (const [label, bars, val] of rows) {
+      t.appendChild(el('div', 'grow tlrow', `<span class="lab">${label}</span><span class="tr">${bars.map(([s, d, c]) => `<i data-s="${s}" style="left:${(s / max) * 100}%;width:${(d / max) * 100}%;background:${COLORS[c]}"></i>`).join('')}</span><span class="val">${val ?? ''}</span>`));
+    }
+    main.appendChild(t);
+    const all = [...t.querySelectorAll('.tr i')].sort((a, b) => a.dataset.s - b.dataset.s);
+    for (const i of all) { i.classList.add('on'); await sleep(Math.min(120, 2400 / all.length)); }
+  },
+  // One square per mutant. marks: one letter each, K killed, S survived, N no coverage, T timer timeout, H hit-limit timeout, '.' plain, '_' hidden; lower case dims
+  // cols: squares per row; more than 47 draws them with a smaller gap
+  tiles(title, sub, marks, cls, cols = 47) {
+    main.appendChild(el('div', 'chart wide' + (cls ? ' ' + cls : ''), `<h3>${title}</h3><div class="sub">${sub}</div><div class="tiles${cols > 47 ? ' fine' : ''}" style="--cols:${cols}">${'<i></i>'.repeat(marks.length)}</div>`));
+    window.S.retile(marks);
+  },
+  retile(marks) {
+    main.querySelectorAll('.tiles i').forEach((t, i) => { const m = marks[i]; t.className = m === '.' ? '' : m === '_' ? 'o' : m.toUpperCase() + (m === m.toUpperCase() ? '' : ' d'); });
+  },
+  sub(html) { main.querySelector('.chart .sub').innerHTML = html; },
+  // One run on one time axis: segs [[startMs, endMs, color], ...], a tick every 10 s
+  phase(title, sub, segs, max) {
+    const ticks = Array.from({ length: Math.floor(max / 10000) + 1 }, (_, i) => `<b style="left:${(i * 10000 / max) * 100}%">${i * 10} s</b>`).join('');
+    const bars = segs.map(([a, b, c]) => `<i data-c="${c}" style="left:${(a / max) * 100}%;width:${((b - a) / max) * 100}%;background:${COLORS[c]}"></i>`).join('');
+    main.appendChild(el('div', 'chart wide top', `<h3>${title}</h3><div class="sub">${sub}</div><div class="ptrack">${bars}</div><div class="paxis">${ticks}</div>`));
+  },
+  // Dims every block but those of the given colors; no colors: all blocks on
+  phasedim(keep) { main.querySelectorAll('.ptrack i').forEach((b) => b.classList.toggle('d', keep.length > 0 && !keep.includes(b.dataset.c))); },
+  // New parts and value text for the last stacked row
+  restack(parts, max, html) {
+    const rows = main.querySelectorAll('.row .stack');
+    const stack = rows[rows.length - 1];
+    stack.innerHTML = parts.map(([, c]) => `<div style="background:${COLORS[c]};width:0"></div>`).join('');
+    stack.offsetWidth;
+    stack.querySelectorAll('div').forEach((d, i) => { d.style.width = (parts[i][0] / max) * 100 + '%'; });
+    stack.parentElement.querySelector('.val').innerHTML = html;
+  },
+  // Dims every grid row but the given ones (indexes), or every group but the given ones
+  gridrows(keep) { main.querySelectorAll('.grid .grow:not(.ghead)').forEach((r, i) => r.classList.toggle('dim', !keep.includes(i))); },
+  gridgroups(keep) { main.querySelectorAll('.grid .grow').forEach((r) => r.querySelectorAll('.grp').forEach((g, i) => g.classList.toggle('dim', !keep.includes(i)))); },
+  seqrow(label, cells) { main.querySelector('.chart').appendChild(el('div', 'seq', `<span class="lab">${label}</span>` + cells.map(([t, col, d]) => `<i class="${d ? 'd' : ''}" style="color:${COLORS[col]}">${t}</i>`).join(''))); },
+  // Dims chart row i (0-based); undim brings every row back
+  dimrow(i) { main.querySelectorAll('.chart .row')[i].classList.add('dim'); },
+  undim() { main.querySelectorAll('.chart .row.dim').forEach((r) => r.classList.remove('dim')); },
+  card(html) { main.appendChild(el('div', 'card', html)); },
+  drop(sel) { document.querySelectorAll(sel).forEach((e) => e.remove()); },
+  on(sel) { document.querySelectorAll(sel).forEach((e) => e.classList.add('on')); },
+  append(sel, html) { document.querySelector(sel).insertAdjacentHTML('beforeend', html); },
+  chart(title, sub, cls) { main.appendChild(el('div', 'chart' + (cls ? ' ' + cls : ''), `<h3>${title}</h3><div class="sub">${sub}</div>`)); },
+  group(text) { main.querySelector('.chart').appendChild(el('div', 'group', text)); },
+  // settled: draw the final state at once, for a row the viewer already saw on an earlier chart
+  async bar(label, value, max, color, note, settled, digits) {
+    const row = el('div', 'row', `<span class="lab">${label}</span><span class="track"><div class="fill" style="background:${COLORS[color]}"></div></span><span class="val">0</span>`);
+    if (settled) { row.style.animation = 'none'; row.querySelector('.fill').style.transition = 'none'; }
+    main.querySelector('.chart').appendChild(row);
+    if (!settled) await sleep(60);
+    row.querySelector('.fill').style.width = (value / max) * 100 + '%';
+    if (settled) row.querySelector('.val').textContent = show(value, value, digits);
+    else await count(row.querySelector('.val'), 0, value, 900, '', digits);
+    if (note) row.querySelector('.val').innerHTML = `${show(value, value, digits)} <span class="m">${note}</span>`;
+  },
+  // Fastest to slowest: solid up to min, faded from min to max
+  async range(label, min, max, scale, color, note) {
+    const row = el('div', 'row', `<span class="lab">${label}${note ? `<span class="note">${note}</span>` : ''}</span><span class="track rng"><div class="fill" style="background:${COLORS[color]}"></div><div class="fill" style="background:${COLORS[color]}"></div></span><span class="val">${min}-${max} s</span>`);
+    main.querySelector('.chart').appendChild(row);
+    await sleep(60);
+    const [a, b] = row.querySelectorAll('.fill');
+    a.style.width = (min / scale) * 100 + '%';
+    b.style.width = ((max - min) / scale) * 100 + '%';
+  },
+  // One row of stacked parts: [[value, color], ...], scaled to max
+  async stack(label, parts, max, note, total, digits) {
+    const row = el('div', 'row', `<span class="lab">${label}</span><span class="stack">${parts.map(([, c]) => `<div style="background:${COLORS[c]}"></div>`).join('')}</span><span class="val">0</span>`);
+    main.querySelector('.chart').appendChild(row);
+    await sleep(60);
+    row.querySelectorAll('.stack div').forEach((d, i) => { d.style.width = (parts[i][0] / max) * 100 + '%'; });
+    await count(row.querySelector('.val'), 0, total ?? parts.reduce((a, [v]) => a + v, 0), 900, '', digits);
+    if (note) row.querySelector('.val').innerHTML += ` <span class="m">${note}</span>`;
+  },
+  key(items) { main.querySelector('.chart').appendChild(el('div', 'key', items.map(([t, c]) => `<span><i style="background:${COLORS[c]}"></i>${t}</span>`).join(''))); },
+  // The right half stays empty for YouTube's end-screen elements
+  end(rows, summary) {
+    const e = document.getElementById('end');
+    e.innerHTML = '<div class="brand"><i></i>gary-parker</div>' + rows.map(([k, v]) => `<div class="k">${k}</div><div class="v">${esc(v)}</div>`).join('') + `<div class="sum">${summary}</div>`;
+    e.style.display = 'block';
+  },
+};
+</script>
+</body></html>

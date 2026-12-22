@@ -32,11 +32,15 @@ Limits: one library, one commit, Infection's `@default` mutators.
 
 Four tests are in [`upstream-candidates/CandidateTest.php`](upstream-candidates/CandidateTest.php). They pass on the pinned commit. `scripts/candidates.sh` adds them to the subject and reruns Infection with `--with-uncovered` on the two files they target (`UnknownCurrencyException.php`, `CashContext.php`). Of 20 undetected mutants, 17 die: 14 killed before, 31 after, out of 34. Output: [`results/upstream-candidates/summary.json`](results/upstream-candidates/summary.json). No upstream PR is open.
 
-- `IsoCurrencyProvider::getCurrency('XYZ')`: assert the message `Unknown currency code: XYZ.` (kills 5 survivors).
-- `getCurrencyByNumericCode(999999)`: assert `Unknown numeric currency code: 999999.` (5).
-- `getCurrencyForCountry('XX')`: assert `No currency found for country XX.` (5).
-- `CashContext::isEqualTo`: same step is true, different step is false, other context type is false (3).
-- Still undetected: the two `CashContext::applyTo` survivors on the `step === 1` fast path (equivalent mutants: same value as the general path) and one NoCoverage mutant in `CashContext`.
+- `IsoCurrencyProvider::getCurrency('XYZ')`: assert the message `Unknown currency code: XYZ.` (kills the 5 survivors on line 34).
+- `getCurrencyByNumericCode(999999)`: assert `Unknown numeric currency code: 999999.` (5, line 44).
+- `getCurrencyForCountry('XX')`: assert `No currency found for country XX.` (5, line 54).
+- Each of these three also reaches the `parent::__construct($message)` call that all the messages share (1, line 24).
+- `CashContext::isEqualTo`: same step is true, different step is false, other context type is false (1, line 78).
+- Still undetected, 3 mutants in `CashContext`:
+  - Line 48, an equivalent mutant: it removes the early return for step 1. The general path returns the same value.
+  - Line 47, not equivalent: `step === 1` becomes `step === 2`, so `CashContext(2)` skips the step rounding. USD 1.01 with `HalfUp` gives 1.01 and not 1.02. No candidate test covers this.
+  - Line 38, no coverage: it removes the `throw` for a step below 1.
 - The same message pattern covers most of the 17 no-coverage mutants in `ExchangeRateNotFoundException` and `InvalidArgumentException`.
 
 ## Run it again

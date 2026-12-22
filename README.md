@@ -8,7 +8,7 @@ Infection on a real open-source PHP library: [brick/money](https://github.com/br
 
 **The answer:** by default, never. Infection 0.35.13 mutates only code that a test covers, so "Mutation Code Coverage" reads 100% and MSI equals covered MSI. Add `--with-uncovered` and it also mutates code no test runs. brick/money's suite then scores 82.98% MSI against 88.19% covered MSI.
 
-Survivors in an OSS subject are suite gaps, not bugs. Each one is a change to the code that no test noticed.
+A survivor is a change to the code that no test noticed. It is not a bug in brick/money. It can point to a missing test, unless it is an equivalent mutant, which no test can catch (one is listed below).
 
 | Run | Mutants | Killed | Survived | No coverage | MSI | Covered MSI | Mutation code coverage |
 |---|---|---|---|---|---|---|---|

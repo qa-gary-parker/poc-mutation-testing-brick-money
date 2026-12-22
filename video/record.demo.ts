@@ -436,7 +436,7 @@ const steps: Step[] = [
   {
     ch: 'The 94 survivors',
     cap: `${W.survived} survivors: in code a test runs, and still not caught`,
-    say: 'The other gap is in covered code. Ninety-four mutants ran against the tests and survived. M S I and covered M S I both count them.',
+    say: 'The other group is in covered code. Ninety-four mutants ran against the tests and survived. M S I and covered M S I both count them.',
     act: async (S, until) => {
       await S('clear');
       await S('tiles', `${W.survived} survivors`, 'mutants in code a test runs, that no test caught', tileMarks({ K: 'k', N: 'n' }), 'top', TILE_COLS);

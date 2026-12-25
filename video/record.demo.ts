@@ -286,8 +286,8 @@ const steps: Step[] = [
     },
   },
   {
-    cap: 'Default console: only Covered Code MSI · MSI itself is in the JSON log',
-    say: 'On defaults, the console shows one hundred percent mutation code coverage, and covered M S I. It has no line for M S I itself. I read that from the JSON log.',
+    cap: 'Mutation Code Coverage: the share of mutants in code a test runs',
+    say: 'On defaults, the console shows one hundred percent mutation code coverage, the share of mutants in code a test runs, and covered M S I. It has no line for M S I itself. I read that from the JSON log.',
     act: async (S, until) => {
       await S('clear');
       await S('term', 'd', 'results/default/infection-1.txt', 'pass', 'big');
@@ -351,7 +351,7 @@ const steps: Step[] = [
   },
   {
     cap: `Mutation Code Coverage: ${W.mutants - W.noCoverage} ÷ ${W.mutants} = ${fx(W.mutationCodeCoverage)}%`,
-    say: 'Mutation code coverage means the share of mutants in code a test runs. With the flag, that share is ninety-four point zero nine percent. On defaults it stays at one hundred, because only covered code gets mutants.',
+    say: 'With the flag, mutation code coverage is ninety-four point zero nine percent. On defaults it stays at one hundred, because only covered code gets mutants.',
     act: async (S, until) => {
       await S('append', '.chart', '<div class="say"><b>Mutation Code Coverage</b> = mutants in code a test runs ÷ all mutants</div>');
       await until(0.38);

@@ -297,8 +297,7 @@ const steps: Step[] = [
       await until(0.45);
       await S('mark', 'd', 'Covered Code MSI');
       await until(0.75);
-      await S('code', 'd', `infection-log.json: MSI ${fx(D.msi)}%`);
-      await S('mark', 'd', 'infection-log.json');
+      await S('mark', 'd', 'mutants were killed');
     },
   },
   {
@@ -374,8 +373,7 @@ const steps: Step[] = [
       await until(0.45);
       await S('mark', 't', `OK (${TESTS} tests`);
       await until(0.75);
-      await S('code', 't', `unchanged: ${num(TESTS)} tests, ${num(ASSERTIONS)} assertions`);
-      await S('mark', 't', 'unchanged:');
+      await S('mark', 't', 'Configuration:');
     },
   },
   {

@@ -70,3 +70,12 @@ Needs PHP 8.3 with `dom`, `intl` (ICU 77.1: ICU 78 changes the `de_CH` thousands
 - Infection uses `--threads=max`. MSI = (killed + timeouts) / all mutants. Covered MSI leaves out no-coverage mutants.
 
 brick/money is MIT licensed. This is a proof of concept and not a maintained library.
+
+<!-- links:start -->
+## Links
+
+- Write-up: [Infection MSI vs Covered MSI: 88.19% or 82.98% on the Same PHP Suite](https://garyparker.dev/blog/infection-msi-vs-covered-msi-php)
+- Video: [youtu.be/PCOoumguyJE](https://youtu.be/PCOoumguyJE)
+- More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
+- Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
+<!-- links:end -->

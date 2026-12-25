@@ -297,7 +297,8 @@ const steps: Step[] = [
       await until(0.45);
       await S('mark', 'd', 'Covered Code MSI');
       await until(0.75);
-      await S('label', 'd', `infection-log.json: MSI ${fx(D.msi)}%`, 'pass');
+      await S('code', 'd', `infection-log.json: MSI ${fx(D.msi)}%`);
+      await S('mark', 'd', 'infection-log.json');
     },
   },
   {
@@ -370,8 +371,11 @@ const steps: Step[] = [
       await S('code', 't', TEST_TXT.trim().split('\n').filter(Boolean).slice(-3).join('\n'));
       await until(0.3);
       await S('label', 't', `brick/money @ ${D.subject.sha.slice(0, 7)}`, 'muted');
-      await until(0.6);
+      await until(0.45);
       await S('mark', 't', `OK (${TESTS} tests`);
+      await until(0.75);
+      await S('code', 't', `unchanged: ${num(TESTS)} tests, ${num(ASSERTIONS)} assertions`);
+      await S('mark', 't', 'unchanged:');
     },
   },
   {
@@ -396,6 +400,7 @@ const steps: Step[] = [
       await S('mark', 'm', '--with-uncovered');
       await until(0.45);
       await S('label', 'm', `${W.runs} runs per scenario · same counts, same mutants`, 'pass');
+      await S('mark', 'm', 'default)');
       await until(0.68);
       await S('wipe', 'm');
       await S('code', 'm', DIFF_LINES);
@@ -442,8 +447,10 @@ const steps: Step[] = [
     say: 'The other group is in covered code. Ninety-four mutants ran against the tests and survived. M S I and covered M S I both count them.',
     act: async (S, until) => {
       await S('clear');
-      await S('tiles', `${W.survived} survivors`, 'mutants in code a test runs, that no test caught', tileMarks({ K: 'k', N: 'n' }), 'top', TILE_COLS);
-      await until(0.5);
+      await S('tiles', `${W.survived} survivors`, 'mutants in code a test runs, that no test caught', tileMarks({}), 'top', TILE_COLS);
+      await until(0.35);
+      await S('retile', tileMarks({ K: 'k', N: 'n' }));
+      await until(0.7);
       await S('key', KEY);
     },
   },
@@ -540,6 +547,7 @@ const steps: Step[] = [
       await S('append', '.card li span', 'MSI: also counts the code the tests never run');
       await until(0.55);
       await S('append', '.card li span', ' · covered: how well they check the code they run');
+      await S('on', '.card li:last-child');
     },
   },
   {
@@ -551,6 +559,7 @@ const steps: Step[] = [
       await S('append', '.card li:last-child span', 'without it, MSI = Covered Code MSI');
       await until(0.7);
       await S('append', '.card li:last-child span', ` · here ${fx(D.msi)}% → ${fx(W.msi)}%`);
+      await S('on', '.card li:last-child');
     },
   },
   {
@@ -689,17 +698,25 @@ test('record the walkthrough', async ({ browser }, testInfo) => {
   }
   if (wrapped.length) throw new Error(`captions wider than one line:\n${wrapped.join('\n')}`);
   if (clipped.length) throw new Error(`lines cut by the edge of their pane:\n${clipped.join('\n')}`);
-  await S('end', [
+  const endRows = [
     ['write-up', 'garyparker.dev/blog/\ninfection-msi-vs-covered-msi-php'],
     ['source', 'github.com/qa-gary-parker/\npoc-mutation-testing-brick-money'],
-  ], `Infection ${ENV.infection} · brick/money: MSI ${fx(D.msi)}% by default, ${fx(W.msi)}% with --with-uncovered`);
+  ];
+  const endSum = `Infection ${ENV.infection} · brick/money: MSI ${fx(D.msi)}% by default, ${fx(W.msi)}% with --with-uncovered`;
+  await S('end', endRows.slice(0, 1), '');
   cue(steps.length, END_SAY);
   if (FAST) {
+    await S('end', endRows, endSum);
     await page.screenshot({ path: path.join(outDir, 'frames', 'end.png') });
     await context.close();
     return;
   }
-  await page.waitForTimeout(END_SECONDS * 1000);
+  // The end card fills in over its time on screen, so no frame holds for 5 s
+  await page.waitForTimeout(END_SECONDS * 1000 / 3);
+  await S('end', endRows, '');
+  await page.waitForTimeout(END_SECONDS * 1000 / 3);
+  await S('end', endRows, endSum);
+  await page.waitForTimeout(END_SECONDS * 1000 / 3);
   noStall('the end card');
   clearInterval(watch);
   const length = at();

@@ -409,8 +409,11 @@ const steps: Step[] = [
     act: async (S) => {
       await S('clear');
       await S('chart', `${W.noCoverage} mutants no test runs`, `${NOCOV_FILES.length} files · --with-uncovered`, 'wide');
-      for (const [f, n] of TOP_NOCOV) await S('bar', short(f), n, REST_NOCOV, 'warn', '', false, 0);
-      await S('bar', `${NOCOV_FILES.length - 5} more files`, REST_NOCOV, REST_NOCOV, 'muted', '', false, 0);
+      // Together: six count-ups in turn outlast the line
+      await Promise.all([
+        ...TOP_NOCOV.map(([f, n]) => S('bar', short(f), n, REST_NOCOV, 'warn', '', false, 0)),
+        S('bar', `${NOCOV_FILES.length - 5} more files`, REST_NOCOV, REST_NOCOV, 'muted', '', false, 0),
+      ]);
     },
   },
   {
